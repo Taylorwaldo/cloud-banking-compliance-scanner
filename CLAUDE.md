@@ -48,6 +48,12 @@ runs them; the summary scores them as an Exposure Risk rating (worst failed
 severity, or "Not assessed" if they were not scanned) plus weighted points,
 and puts their remediation first in the recommendations.
 
+HTML report: `scripts/generate_html_report.py` renders a self-contained HTML
+executive report using the same engine as `generate_summary.py`. All scan
+values are HTML-escaped, only http(s) links are rendered, and ARNs are never
+included. The Pages workflow builds it from `samples/sample_scan.ocsf.json`
+(fictional account 123456789012) and publishes it to GitHub Pages.
+
 Scoring: score = PASS / (PASS + FAIL) x 100, higher is better. MANUAL is
 excluded. With no PASS or FAIL results the script fails closed (exits 1)
 instead of reporting a score. Never return a default "perfect" score.
@@ -59,6 +65,7 @@ instead of reporting a score. Never return a default "perfect" score.
 ./run_scanner.sh list                       # list frameworks
 ./run_scanner.sh ffiec                      # run a scan (needs AWS access)
 ./run_scanner.sh exposure                   # credential and secret exposure checks
+python3 scripts/generate_html_report.py --input samples/sample_scan.ocsf.json --output site/index.html --sample
 python3 scripts/generate_summary.py --reports-dir reports --timestamp <ts>
 bash -n scripts/banking_compliance_scanner.sh   # syntax check
 python3 scripts/build_framework_map.py --nist-catalog NIST_CSF_v2.0_catalog.json  # rebuild map
@@ -112,7 +119,7 @@ GRC interviewers will check these, so keep them correct:
 - Category keyword matching misfiles some findings; severity weights are
   defined but unused.
 - `generate_html_dashboard.py` and `generate_before_after.py` use hardcoded
-  numbers, not scan data.
+  numbers, not scan data; `generate_html_report.py` supersedes the dashboard.
 - `configs/banking_checks.txt` is unused and lists check names that no longer
   exist in Prowler.
 - History was rewritten on 2026-12-29 to remove the closed account ID,

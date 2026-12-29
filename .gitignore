@@ -53,3 +53,6 @@ venv/
 .vscode/
 .idea/
 .DS_Store
+
+# Generated demo site (built by the Pages workflow)
+site/

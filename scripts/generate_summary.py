@@ -340,12 +340,17 @@ class ComplianceSummaryGenerator:
             check_id = get_check_id(finding) or 'unknown_check'
             row = grouped.get(check_id)
             if row is None:
+                remediation = finding.get('remediation') or {}
                 row = {
                     'check_id': check_id,
                     'title': (finding.get('finding_info') or {}).get('title', check_id),
                     'severity': self.get_severity_from_ocsf(finding),
                     'resources_failed': 0,
                     'mappings': map_check(check_id, self.framework_map),
+                    # Prowler's own risk statement and fix guidance for the check
+                    'risk': finding.get('risk_details', ''),
+                    'remediation': remediation.get('desc', ''),
+                    'references': list(remediation.get('references') or []),
                 }
                 grouped[check_id] = row
             row['resources_failed'] += 1
