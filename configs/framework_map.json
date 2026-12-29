@@ -1,0 +1,6130 @@
+{
+  "_source": {
+    "generated_by": "scripts/build_framework_map.py",
+    "prowler_version": "5.55.0",
+    "frameworks": {
+      "nist_csf": "nist_csf_2.0_aws.json",
+      "pci_dss_4": "pci_4.0_aws.json",
+      "soc2": "soc2_aws.json",
+      "ffiec": "ffiec_aws.json"
+    },
+    "nist_catalog": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/CSF/v2.0/json/NIST_CSF_v2.0_catalog.json",
+    "unresolved_nist_ids": [
+      "GV.PO-5"
+    ]
+  },
+  "nist_csf": {
+    "DE.AE-02": {
+      "function": "Detect (DE)",
+      "category": "Adverse Event Analysis (DE.AE)",
+      "description": "Potentially adverse events are analyzed to better understand associated activities"
+    },
+    "DE.AE-03": {
+      "function": "Detect (DE)",
+      "category": "Adverse Event Analysis (DE.AE)",
+      "description": "Information is correlated from multiple sources"
+    },
+    "DE.AE-06": {
+      "function": "Detect (DE)",
+      "category": "Adverse Event Analysis (DE.AE)",
+      "description": "Information on adverse events is provided to authorized staff and tools"
+    },
+    "DE.CM-01": {
+      "function": "Detect (DE)",
+      "category": "Continuous Monitoring (DE.CM)",
+      "description": "Networks and network services are monitored to find potentially adverse events"
+    },
+    "DE.CM-03": {
+      "function": "Detect (DE)",
+      "category": "Continuous Monitoring (DE.CM)",
+      "description": "Personnel activity and technology usage are monitored to find potentially adverse events"
+    },
+    "DE.CM-06": {
+      "function": "Detect (DE)",
+      "category": "Continuous Monitoring (DE.CM)",
+      "description": "External service provider activities and services are monitored to find potentially adverse events"
+    },
+    "DE.CM-09": {
+      "function": "Detect (DE)",
+      "category": "Continuous Monitoring (DE.CM)",
+      "description": "Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events"
+    },
+    "GV.OC-02": {
+      "function": "Govern (GV)",
+      "category": "Organizational Context (GV.OC)",
+      "description": "Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered"
+    },
+    "GV.OC-03": {
+      "function": "Govern (GV)",
+      "category": "Organizational Context (GV.OC)",
+      "description": "Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed"
+    },
+    "GV.OC-04": {
+      "function": "Govern (GV)",
+      "category": "Organizational Context (GV.OC)",
+      "description": "Critical objectives, capabilities, and services that external stakeholders depend on or expect from the organization are understood and communicated"
+    },
+    "GV.OV-02": {
+      "function": "Govern (GV)",
+      "category": "Oversight (GV.OV)",
+      "description": "The cybersecurity risk management strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks"
+    },
+    "GV.OV-03": {
+      "function": "Govern (GV)",
+      "category": "Oversight (GV.OV)",
+      "description": "Organizational cybersecurity risk management performance is evaluated and reviewed for adjustments needed"
+    },
+    "GV.PO-01": {
+      "function": "Govern (GV)",
+      "category": "Policy (GV.PO)",
+      "description": "Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced"
+    },
+    "GV.RM-01": {
+      "function": "Govern (GV)",
+      "category": "Risk Management Strategy (GV.RM)",
+      "description": "Risk management objectives are established and agreed to by organizational stakeholders"
+    },
+    "GV.RM-04": {
+      "function": "Govern (GV)",
+      "category": "Risk Management Strategy (GV.RM)",
+      "description": "Strategic direction that describes appropriate risk response options is established and communicated"
+    },
+    "GV.RR-02": {
+      "function": "Govern (GV)",
+      "category": "Roles, Responsibilities, and Authorities (GV.RR)",
+      "description": "Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced"
+    },
+    "GV.SC-01": {
+      "function": "Govern (GV)",
+      "category": "Cybersecurity Supply Chain Risk Management (GV.SC)",
+      "description": "A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders"
+    },
+    "GV.SC-02": {
+      "function": "Govern (GV)",
+      "category": "Cybersecurity Supply Chain Risk Management (GV.SC)",
+      "description": "Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally"
+    },
+    "GV.SC-03": {
+      "function": "Govern (GV)",
+      "category": "Cybersecurity Supply Chain Risk Management (GV.SC)",
+      "description": "Cybersecurity supply chain risk management is integrated into cybersecurity and enterprise risk management, risk assessment, and improvement processes"
+    },
+    "ID.AM-03": {
+      "function": "Identify (ID)",
+      "category": "Asset Management (ID.AM)",
+      "description": "Representations of the organization's authorized network communication and internal and external network data flows are maintained"
+    },
+    "ID.AM-08": {
+      "function": "Identify (ID)",
+      "category": "Asset Management (ID.AM)",
+      "description": "Systems, hardware, software, services, and data are managed throughout their life cycles"
+    },
+    "ID.IM-03": {
+      "function": "Identify (ID)",
+      "category": "Improvement (ID.IM)",
+      "description": "Improvements are identified from execution of operational processes, procedures, and activities"
+    },
+    "ID.IM-04": {
+      "function": "Identify (ID)",
+      "category": "Improvement (ID.IM)",
+      "description": "Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved"
+    },
+    "ID.RA-01": {
+      "function": "Identify (ID)",
+      "category": "Risk Assessment (ID.RA)",
+      "description": "Vulnerabilities in assets are identified, validated, and recorded"
+    },
+    "ID.RA-03": {
+      "function": "Identify (ID)",
+      "category": "Risk Assessment (ID.RA)",
+      "description": "Internal and external threats to the organization are identified and recorded"
+    },
+    "ID.RA-05": {
+      "function": "Identify (ID)",
+      "category": "Risk Assessment (ID.RA)",
+      "description": "Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization"
+    },
+    "PR.AA-01": {
+      "function": "Protect (PR)",
+      "category": "Identity Management, Authentication, and Access Control (PR.AA)",
+      "description": "Identities and credentials for authorized users, services, and hardware are managed by the organization"
+    },
+    "PR.AA-02": {
+      "function": "Protect (PR)",
+      "category": "Identity Management, Authentication, and Access Control (PR.AA)",
+      "description": "Identities are proofed and bound to credentials based on the context of interactions"
+    },
+    "PR.AA-03": {
+      "function": "Protect (PR)",
+      "category": "Identity Management, Authentication, and Access Control (PR.AA)",
+      "description": "Users, services, and hardware are authenticated"
+    },
+    "PR.AA-05": {
+      "function": "Protect (PR)",
+      "category": "Identity Management, Authentication, and Access Control (PR.AA)",
+      "description": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties"
+    },
+    "PR.AA-06": {
+      "function": "Protect (PR)",
+      "category": "Identity Management, Authentication, and Access Control (PR.AA)",
+      "description": "Physical access to assets is managed, monitored, and enforced commensurate with risk"
+    },
+    "PR.DS-01": {
+      "function": "Protect (PR)",
+      "category": "Data Security (PR.DS)",
+      "description": "The confidentiality, integrity, and availability of data-at-rest are protected"
+    },
+    "PR.DS-02": {
+      "function": "Protect (PR)",
+      "category": "Data Security (PR.DS)",
+      "description": "The confidentiality, integrity, and availability of data-in-transit are protected"
+    },
+    "PR.DS-10": {
+      "function": "Protect (PR)",
+      "category": "Data Security (PR.DS)",
+      "description": "The confidentiality, integrity, and availability of data-in-use are protected"
+    },
+    "PR.DS-11": {
+      "function": "Protect (PR)",
+      "category": "Data Security (PR.DS)",
+      "description": "Backups of data are created, protected, maintained, and tested"
+    },
+    "PR.IR-01": {
+      "function": "Protect (PR)",
+      "category": "Technology Infrastructure Resilience (PR.IR)",
+      "description": "Networks and environments are protected from unauthorized logical access and usage"
+    },
+    "PR.IR-03": {
+      "function": "Protect (PR)",
+      "category": "Technology Infrastructure Resilience (PR.IR)",
+      "description": "Mechanisms are implemented to achieve resilience requirements in normal and adverse situations"
+    },
+    "PR.IR-04": {
+      "function": "Protect (PR)",
+      "category": "Technology Infrastructure Resilience (PR.IR)",
+      "description": "Adequate resource capacity to ensure availability is maintained"
+    },
+    "PR.PS-01": {
+      "function": "Protect (PR)",
+      "category": "Platform Security (PR.PS)",
+      "description": "Configuration management practices are established and applied"
+    },
+    "PR.PS-02": {
+      "function": "Protect (PR)",
+      "category": "Platform Security (PR.PS)",
+      "description": "Software is maintained, replaced, and removed commensurate with risk"
+    },
+    "PR.PS-03": {
+      "function": "Protect (PR)",
+      "category": "Platform Security (PR.PS)",
+      "description": "Hardware is maintained, replaced, and removed commensurate with risk"
+    },
+    "PR.PS-04": {
+      "function": "Protect (PR)",
+      "category": "Platform Security (PR.PS)",
+      "description": "Log records are generated and made available for continuous monitoring"
+    },
+    "PR.PS-06": {
+      "function": "Protect (PR)",
+      "category": "Platform Security (PR.PS)",
+      "description": "Secure software development practices are integrated, and their performance is monitored throughout the software development life cycle"
+    },
+    "RC.RP-01": {
+      "function": "Recover (RC)",
+      "category": "Incident Recovery Plan Execution (RC.RP)",
+      "description": "The recovery portion of the incident response plan is executed once initiated from the incident response process"
+    },
+    "RS.MA-01": {
+      "function": "Respond (RS)",
+      "category": "Incident Management (RS.MA)",
+      "description": "The incident response plan is executed in coordination with relevant third parties once an incident is declared"
+    }
+  },
+  "checks": {
+    "accessanalyzer_enabled": {
+      "nist_csf": [
+        "GV.OC-03",
+        "GV.OV-02",
+        "GV.OV-03",
+        "GV.RM-04",
+        "PR.AA-01",
+        "PR.AA-02",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "accessanalyzer_enabled_without_findings": {
+      "nist_csf": [
+        "DE.CM-01",
+        "GV.OV-02",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "account_security_contact_information_is_registered": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "A1.2.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "acm_certificates_expiration_check": {
+      "nist_csf": [
+        "ID.RA-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1.1",
+        "3.5.1.3",
+        "3.6.1",
+        "3.6.1.2",
+        "3.6.1.3",
+        "3.6.1.4",
+        "3.7.1",
+        "3.7.2",
+        "3.7.4",
+        "3.7.5",
+        "3.7.6",
+        "3.7.7",
+        "4.2.1.1"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "acm_certificates_with_secure_key_algorithms": {
+      "nist_csf": [
+        "ID.RA-01"
+      ],
+      "pci_dss_4": [
+        "3.7.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "apigateway_domain_name_pqc_tls_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.13"
+      ]
+    },
+    "apigateway_restapi_authorizers_enabled": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-06",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "apigateway_restapi_cache_encrypted": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "apigateway_restapi_client_certificate_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.12",
+        "D3.PC.Am.B.13",
+        "D3.PC.Am.B.15"
+      ]
+    },
+    "apigateway_restapi_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1",
+        "CC7.2",
+        "CC7.3",
+        "PI1.2"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.1",
+        "D2.MA.Ma.B.2",
+        "D3.DC.An.B.3",
+        "D3.DC.An.B.4",
+        "D3.DC.Ev.B.1",
+        "D3.PC.Im.B.3"
+      ]
+    },
+    "apigateway_restapi_public_with_authorizer": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-06",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "apigateway_restapi_tracing_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.4.1",
+        "10.4.1.1",
+        "10.4.2",
+        "10.6.3",
+        "10.7.1",
+        "10.7.2",
+        "A1.2.1",
+        "A3.3.1",
+        "A3.5.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "apigateway_restapi_waf_acl_attached": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.1",
+        "1.4.2",
+        "1.4.4",
+        "1.5.1",
+        "6.4.1",
+        "6.4.2",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Im.B.1",
+        "D3.PC.Im.B.2"
+      ]
+    },
+    "apigatewayv2_api_access_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1",
+        "PI1.2"
+      ],
+      "ffiec": []
+    },
+    "apigatewayv2_api_authorizers_enabled": {
+      "nist_csf": [
+        "PR.AA-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "appsync_field_level_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "athena_workgroup_encryption": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "athena_workgroup_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "autoscaling_group_capacity_rebalance_enabled": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.IR-03",
+        "PR.IR-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "autoscaling_group_launch_configuration_requires_imdsv2": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "8.2.8"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "autoscaling_group_multiple_az": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.IR-03",
+        "PR.IR-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "awslambda_function_inside_vpc": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "awslambda_function_invoke_api_operations_cloudtrail_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "awslambda_function_no_secrets_in_code": {
+      "nist_csf": [
+        "ID.RA-01",
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "awslambda_function_no_secrets_in_variables": {
+      "nist_csf": [
+        "ID.RA-01",
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "awslambda_function_not_publicly_accessible": {
+      "nist_csf": [
+        "PR.AA-03"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A1.1.3",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "awslambda_function_url_public": {
+      "nist_csf": [
+        "PR.AA-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "backup_plans_exist": {
+      "nist_csf": [
+        "PR.DS-11",
+        "PR.IR-04",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "PI1.5"
+      ],
+      "ffiec": []
+    },
+    "backup_recovery_point_encrypted": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.DS-01",
+        "PR.DS-11",
+        "PR.IR-04",
+        "PR.PS-03",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "PI1.5"
+      ],
+      "ffiec": []
+    },
+    "backup_reportplans_exist": {
+      "nist_csf": [
+        "GV.OC-04",
+        "ID.AM-08",
+        "PR.DS-11",
+        "PR.IR-04",
+        "PR.PS-03",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "backup_vaults_encrypted": {
+      "nist_csf": [
+        "GV.OC-04",
+        "ID.AM-08",
+        "PR.DS-01",
+        "PR.DS-11",
+        "PR.PS-03",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "PI1.5"
+      ],
+      "ffiec": []
+    },
+    "backup_vaults_exist": {
+      "nist_csf": [
+        "GV.OC-04",
+        "ID.AM-08",
+        "PR.DS-11",
+        "PR.PS-03",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "bedrock_full_access_policy_attached": {
+      "nist_csf": [
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.3"
+      ],
+      "ffiec": []
+    },
+    "bedrock_model_invocation_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "bedrock_prompt_encrypted_with_cmk": {
+      "nist_csf": [
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "bedrock_vpc_endpoints_configured": {
+      "nist_csf": [
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudfront_distributions_custom_ssl_certificate": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "3.5.1.1",
+        "3.5.1.3",
+        "3.6.1",
+        "3.6.1.2",
+        "3.6.1.3",
+        "3.6.1.4",
+        "3.7.1",
+        "3.7.2",
+        "3.7.4",
+        "3.7.6",
+        "3.7.7",
+        "4.2.1.1",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudfront_distributions_field_level_encryption_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "PI1.4"
+      ],
+      "ffiec": []
+    },
+    "cloudfront_distributions_https_enabled": {
+      "nist_csf": [
+        "PR.AA-06",
+        "PR.DS-02",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "1.2.5",
+        "2.2.5",
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudfront_distributions_https_sni_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.5",
+        "2.2.5"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudfront_distributions_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1",
+        "PI1.2"
+      ],
+      "ffiec": []
+    },
+    "cloudfront_distributions_multiple_origin_failover_configured": {
+      "nist_csf": [
+        "PR.IR-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudfront_distributions_origin_traffic_encrypted": {
+      "nist_csf": [
+        "PR.AA-06",
+        "PR.DS-02",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "1.2.5",
+        "2.2.5",
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudfront_distributions_pqc_tls_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.13"
+      ]
+    },
+    "cloudfront_distributions_s3_origin_access_control": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "10.3.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudfront_distributions_using_deprecated_ssl_protocols": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.5",
+        "2.2.5",
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudfront_distributions_using_waf": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "6.4.1",
+        "6.4.2",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudtrail_bedrock_logging_enabled": {
+      "nist_csf": [
+        "DE.AE-03",
+        "DE.CM-03",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC7.2"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.2"
+      ]
+    },
+    "cloudtrail_bucket_requires_mfa_delete": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.PS-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudtrail_cloudwatch_logging_enabled": {
+      "nist_csf": [
+        "DE.AE-03",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "ID.AM-03",
+        "ID.IM-03"
+      ],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.4.1.1",
+        "10.6.3",
+        "11.5.2",
+        "11.6.1",
+        "12.10.5",
+        "A1.2.1",
+        "A3.3.1",
+        "A3.5.1"
+      ],
+      "soc2": [
+        "A1.1",
+        "CC7.2",
+        "CC7.3",
+        "PI1.3"
+      ],
+      "ffiec": [
+        "D2.IS.Is.B.1",
+        "D2.MA.Ma.B.1",
+        "D2.MA.Ma.B.2",
+        "D3.DC.An.B.3",
+        "D3.DC.An.B.4",
+        "D3.DC.An.B.5",
+        "D3.DC.Ev.B.1",
+        "D3.PC.Im.B.3",
+        "D3.PC.Im.B.7",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "cloudtrail_insights_exist": {
+      "nist_csf": [
+        "DE.AE-06",
+        "DE.CM-01"
+      ],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.3.2",
+        "10.3.3",
+        "10.3.4",
+        "10.5.1",
+        "A1.2.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudtrail_kms_encryption_enabled": {
+      "nist_csf": [
+        "PR.AA-06",
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10",
+        "PR.IR-01",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2",
+        "10.3.2",
+        "10.3.3",
+        "10.3.4",
+        "A1.2.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudtrail_log_file_validation_enabled": {
+      "nist_csf": [
+        "DE.CM-09",
+        "PR.DS-01",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [
+        "10.3.2",
+        "10.3.3",
+        "10.3.4",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "CC7.3",
+        "PI1.3"
+      ],
+      "ffiec": []
+    },
+    "cloudtrail_logs_s3_bucket_access_logging_enabled": {
+      "nist_csf": [
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "cloudtrail_logs_s3_bucket_is_not_publicly_accessible": {
+      "nist_csf": [
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudtrail_multi_region_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1",
+        "CC2.1",
+        "CC7.2",
+        "PI1.3"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.1",
+        "D2.MA.Ma.B.2",
+        "D3.DC.An.B.3",
+        "D3.DC.An.B.4",
+        "D3.DC.An.B.5",
+        "D3.DC.Ev.B.1",
+        "D3.DC.Ev.B.3",
+        "D3.PC.Im.B.3",
+        "D3.PC.Im.B.7",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "cloudtrail_multi_region_enabled_logging_management_events": {
+      "nist_csf": [
+        "DE.AE-03",
+        "DE.AE-06",
+        "DE.CM-01",
+        "DE.CM-03",
+        "GV.OV-03",
+        "GV.RM-04",
+        "ID.AM-03",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudtrail_s3_dataevents_read_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC2.1",
+        "CC7.2"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.1",
+        "D2.MA.Ma.B.2",
+        "D3.DC.An.B.3",
+        "D3.DC.An.B.4",
+        "D3.DC.Ev.B.1",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "cloudtrail_s3_dataevents_write_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "CC2.1",
+        "CC7.2",
+        "PI1.2"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.1",
+        "D2.MA.Ma.B.2",
+        "D3.DC.An.B.3",
+        "D3.DC.An.B.4",
+        "D3.DC.Ev.B.1",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "cloudtrail_threat_detection_enumeration": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.AE-03",
+        "DE.AE-06",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "GV.OV-03",
+        "GV.RM-04",
+        "ID.AM-03",
+        "ID.IM-03",
+        "ID.RA-03",
+        "ID.RA-05",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC3.3"
+      ],
+      "ffiec": []
+    },
+    "cloudtrail_threat_detection_llm_jacking": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.AE-03",
+        "DE.AE-06",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "GV.OV-03",
+        "GV.RM-04",
+        "ID.AM-03",
+        "ID.IM-03",
+        "ID.RA-01",
+        "ID.RA-03",
+        "ID.RA-05",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC3.3"
+      ],
+      "ffiec": []
+    },
+    "cloudtrail_threat_detection_privilege_escalation": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.AE-03",
+        "DE.AE-06",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "GV.OV-03",
+        "GV.RM-04",
+        "ID.AM-03",
+        "ID.IM-03",
+        "ID.RA-01",
+        "ID.RA-03",
+        "ID.RA-05",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC3.3"
+      ],
+      "ffiec": []
+    },
+    "cloudwatch_alarm_actions_alarm_state_configured": {
+      "nist_csf": [
+        "DE.AE-06",
+        "ID.IM-03"
+      ],
+      "pci_dss_4": [
+        "10.2.1.1",
+        "10.4.1",
+        "10.4.1.1",
+        "10.4.2",
+        "10.4.3",
+        "10.6.3",
+        "10.7.1",
+        "10.7.2",
+        "11.5.2",
+        "11.6.1",
+        "12.10.5",
+        "A3.3.1",
+        "A3.5.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudwatch_alarm_actions_enabled": {
+      "nist_csf": [
+        "DE.AE-06",
+        "ID.IM-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudwatch_changes_to_network_acls_alarm_configured": {
+      "nist_csf": [
+        "DE.AE-06",
+        "DE.CM-01",
+        "ID.RA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC5.2",
+        "CC7.2",
+        "CC7.3",
+        "CC7.4"
+      ],
+      "ffiec": [
+        "D5.DR.De.B.1",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "cloudwatch_changes_to_network_gateways_alarm_configured": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.AE-03",
+        "DE.AE-06",
+        "DE.CM-01",
+        "ID.RA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC5.2",
+        "CC7.2",
+        "CC7.3",
+        "CC7.4"
+      ],
+      "ffiec": [
+        "D5.DR.De.B.1",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "cloudwatch_changes_to_network_route_tables_alarm_configured": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.AE-03",
+        "DE.AE-06",
+        "DE.CM-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC5.2",
+        "CC7.2",
+        "CC7.3",
+        "CC7.4"
+      ],
+      "ffiec": [
+        "D5.DR.De.B.1",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "cloudwatch_changes_to_vpcs_alarm_configured": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.CM-01",
+        "ID.RA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC5.2",
+        "CC7.2",
+        "CC7.3",
+        "CC7.4"
+      ],
+      "ffiec": [
+        "D5.DR.De.B.1",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "cloudwatch_cross_account_sharing_disabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "PI1.4"
+      ],
+      "ffiec": []
+    },
+    "cloudwatch_log_group_kms_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2",
+        "10.3.2",
+        "10.3.3",
+        "10.3.4",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "CC7.3",
+        "PI1.4"
+      ],
+      "ffiec": []
+    },
+    "cloudwatch_log_group_not_publicly_accessible": {
+      "nist_csf": [
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "PI1.4"
+      ],
+      "ffiec": []
+    },
+    "cloudwatch_log_group_retention_policy_specific_days_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.2.1",
+        "3.3.1.1",
+        "3.3.1.3",
+        "3.3.2",
+        "3.3.3",
+        "5.3.4",
+        "10.5.1"
+      ],
+      "soc2": [
+        "C1.2",
+        "CC7.2",
+        "CC7.3"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.1"
+      ]
+    },
+    "cloudwatch_log_metric_filter_and_alarm_for_aws_config_configuration_changes_enabled": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.AE-03",
+        "DE.AE-06",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "GV.OV-03",
+        "ID.AM-03",
+        "ID.IM-03",
+        "ID.RA-05",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC5.2"
+      ],
+      "ffiec": []
+    },
+    "cloudwatch_log_metric_filter_and_alarm_for_cloudtrail_configuration_changes_enabled": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.AE-03",
+        "DE.AE-06",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "GV.OV-03",
+        "ID.AM-03",
+        "ID.IM-03",
+        "ID.RA-05",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC5.2"
+      ],
+      "ffiec": []
+    },
+    "cloudwatch_log_metric_filter_authentication_failures": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.AE-06",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "ID.IM-03",
+        "ID.RA-05",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "PI1.3"
+      ],
+      "ffiec": []
+    },
+    "cloudwatch_log_metric_filter_aws_organizations_changes": {
+      "nist_csf": [
+        "DE.AE-03",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC5.2"
+      ],
+      "ffiec": []
+    },
+    "cloudwatch_log_metric_filter_disable_or_scheduled_deletion_of_kms_cmk": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cloudwatch_log_metric_filter_for_s3_bucket_policy_changes": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "ID.AM-03",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC5.2"
+      ],
+      "ffiec": []
+    },
+    "cloudwatch_log_metric_filter_policy_changes": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "GV.OV-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC5.2",
+        "PI1.3"
+      ],
+      "ffiec": []
+    },
+    "cloudwatch_log_metric_filter_root_usage": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.AE-06",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "ID.IM-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "PI1.3"
+      ],
+      "ffiec": []
+    },
+    "cloudwatch_log_metric_filter_security_group_changes": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.AE-06",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "GV.OV-03",
+        "ID.AM-03",
+        "ID.IM-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC5.2"
+      ],
+      "ffiec": []
+    },
+    "cloudwatch_log_metric_filter_unauthorized_api_calls": {
+      "nist_csf": [
+        "DE.AE-02",
+        "DE.AE-06",
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "GV.OV-03",
+        "ID.AM-03",
+        "ID.IM-03",
+        "ID.RA-05",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "PI1.3"
+      ],
+      "ffiec": []
+    },
+    "codeartifact_packages_external_public_publishing_disabled": {
+      "nist_csf": [
+        "GV.SC-01",
+        "GV.SC-02",
+        "GV.SC-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "codebuild_project_logging_enabled": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.PS-06"
+      ],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "codebuild_project_no_secrets_in_variables": {
+      "nist_csf": [
+        "DE.CM-01",
+        "DE.CM-09",
+        "GV.SC-01",
+        "ID.AM-08",
+        "PR.PS-06"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "7.2.1",
+        "7.2.2",
+        "7.2.3",
+        "8.2.2",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "codebuild_project_not_publicly_accessible": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.PS-06"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "codebuild_project_older_90_days": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.PS-06"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "codebuild_project_s3_logs_encrypted": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.PS-06"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "codebuild_project_source_repo_url_no_sensitive_credentials": {
+      "nist_csf": [
+        "DE.CM-01",
+        "DE.CM-09",
+        "GV.SC-01",
+        "GV.SC-03",
+        "ID.AM-08",
+        "PR.PS-06"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "codebuild_project_user_controlled_buildspec": {
+      "nist_csf": [
+        "GV.SC-01",
+        "GV.SC-03",
+        "ID.AM-08",
+        "PR.PS-06"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "codebuild_project_uses_allowed_github_organizations": {
+      "nist_csf": [
+        "GV.SC-01",
+        "GV.SC-02",
+        "GV.SC-03",
+        "ID.AM-08",
+        "PR.PS-06"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "codepipeline_project_repo_private": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.PS-06"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cognito_identity_pool_guest_access_disabled": {
+      "nist_csf": [
+        "PR.AA-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cognito_user_pool_mfa_enabled": {
+      "nist_csf": [
+        "PR.AA-01",
+        "PR.AA-03",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cognito_user_pool_password_policy_lowercase": {
+      "nist_csf": [
+        "PR.AA-01",
+        "PR.AA-03",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cognito_user_pool_password_policy_minimum_length_14": {
+      "nist_csf": [
+        "PR.AA-01",
+        "PR.AA-03",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cognito_user_pool_password_policy_number": {
+      "nist_csf": [
+        "PR.AA-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cognito_user_pool_password_policy_symbol": {
+      "nist_csf": [
+        "PR.AA-01",
+        "PR.AA-02",
+        "PR.AA-03",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "cognito_user_pool_password_policy_uppercase": {
+      "nist_csf": [
+        "PR.AA-01",
+        "PR.AA-03",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "config_recorder_all_regions_enabled": {
+      "nist_csf": [
+        "GV.OC-03",
+        "GV.OV-03",
+        "GV.RM-01",
+        "GV.RM-04",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC2.1",
+        "CC3.1",
+        "CC3.4",
+        "CC8.1",
+        "PI1.3"
+      ],
+      "ffiec": []
+    },
+    "config_recorder_using_aws_service_role": {
+      "nist_csf": [
+        "GV.OV-03",
+        "GV.RM-01",
+        "GV.RM-04",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "datasync_task_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "directconnect_connection_redundancy": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.IR-03",
+        "PR.IR-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "directconnect_virtual_interface_redundancy": {
+      "nist_csf": [
+        "GV.OC-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "dlm_ebs_snapshot_lifecycle_policy_exists": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.PS-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "dms_endpoint_redis_in_transit_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-02"
+      ],
+      "pci_dss_4": [
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "ffiec": []
+    },
+    "dms_endpoint_ssl_enabled": {
+      "nist_csf": [
+        "PR.DS-02"
+      ],
+      "pci_dss_4": [
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "dms_instance_no_public_access": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A1.1.3",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "dms_replication_task_source_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "dms_replication_task_target_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "documentdb_cluster_backup_enabled": {
+      "nist_csf": [
+        "PR.DS-11",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [
+        "3.2.1",
+        "3.3.1.1",
+        "3.3.1.3",
+        "3.3.2",
+        "3.3.3",
+        "10.5.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "documentdb_cluster_cloudwatch_log_export": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "documentdb_cluster_public_snapshot": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A1.1.3",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "documentdb_cluster_storage_encrypted": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "drs_job_exist": {
+      "nist_csf": [
+        "GV.OC-04",
+        "ID.IM-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "dynamodb_accelerator_cluster_encryption_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "dynamodb_accelerator_cluster_in_transit_encryption_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "ffiec": []
+    },
+    "dynamodb_table_autoscaling_enabled": {
+      "nist_csf": [
+        "PR.IR-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "dynamodb_table_deletion_protection_enabled": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.IR-03",
+        "PR.IR-04",
+        "PR.PS-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "dynamodb_table_protected_by_backup_plan": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.DS-11",
+        "PR.IR-04",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [
+        "10.3.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "dynamodb_tables_kms_cmk_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "PI1.5"
+      ],
+      "ffiec": []
+    },
+    "dynamodb_tables_pitr_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.2.1",
+        "3.3.1.1",
+        "3.3.1.3",
+        "3.3.2",
+        "3.3.3",
+        "10.3.3",
+        "10.5.1"
+      ],
+      "soc2": [
+        "A1.1",
+        "CC7.4"
+      ],
+      "ffiec": [
+        "D5.IR.Pl.B.6"
+      ]
+    },
+    "ec2_ami_public": {
+      "nist_csf": [
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_client_vpn_endpoint_connection_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.1.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "ec2_confidential_workload_host_imdsv2_not_enforced": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "2.2.5",
+        "8.2.8"
+      ],
+      "soc2": [
+        "CC7.2"
+      ],
+      "ffiec": []
+    },
+    "ec2_confidential_workload_host_not_running": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "ec2_confidential_workload_host_public_ip": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.3.1"
+      ],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_confidential_workload_host_unrestricted_ingress": {
+      "nist_csf": [
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "1.3.2"
+      ],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_confidential_workload_host_vsock_proxy_exposed": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.4.2"
+      ],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": [
+        "D3.PC.Im.B.6"
+      ]
+    },
+    "ec2_ebs_default_encryption": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.12"
+      ]
+    },
+    "ec2_ebs_public_snapshot": {
+      "nist_csf": [
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "ec2_ebs_snapshot_account_block_public_access": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A3.4.1"
+      ],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_ebs_snapshots_encrypted": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "CC7.5"
+      ],
+      "ffiec": []
+    },
+    "ec2_ebs_volume_encryption": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "PI1.5"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.12"
+      ]
+    },
+    "ec2_ebs_volume_protected_by_backup_plan": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.DS-11",
+        "PR.PS-03",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [
+        "10.3.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ec2_ebs_volume_snapshots_exists": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.2.1",
+        "3.3.1.1",
+        "3.3.1.3",
+        "3.3.2",
+        "3.3.3",
+        "10.5.1"
+      ],
+      "soc2": [
+        "CC7.5"
+      ],
+      "ffiec": []
+    },
+    "ec2_elastic_ip_unassigned": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D1.G.IT.B.1"
+      ]
+    },
+    "ec2_instance_detailed_monitoring_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "10.2.1.1",
+        "10.4.1",
+        "10.4.1.1",
+        "10.4.2",
+        "10.6.3",
+        "10.7.1",
+        "10.7.2",
+        "A3.3.1",
+        "A3.5.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ec2_instance_imdsv2_enabled": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "8.2.8"
+      ],
+      "soc2": [
+        "CC7.2"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_managed_by_ssm": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC3.2",
+        "CC7.1"
+      ],
+      "ffiec": [
+        "D1.G.IT.B.1",
+        "D3.PC.Im.B.5"
+      ]
+    },
+    "ec2_instance_older_than_specific_days": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D1.G.IT.B.1"
+      ]
+    },
+    "ec2_instance_port_cassandra_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_cifs_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_elasticsearch_kibana_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_ftp_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_kafka_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_kerberos_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_ldap_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_memcached_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_mongodb_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_mysql_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_oracle_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_postgresql_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_rdp_exposed_to_internet": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_redis_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_sqlserver_exposed_to_internet": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_ssh_exposed_to_internet": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_port_telnet_exposed_to_internet": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_instance_profile_attached": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.5",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.1"
+      ]
+    },
+    "ec2_instance_public_ip": {
+      "nist_csf": [
+        "PR.PS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "ec2_instance_secrets_user_data": {
+      "nist_csf": [
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ec2_launch_template_imdsv2_required": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ec2_launch_template_no_public_ip": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.4.5"
+      ],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_networkacl_allow_ingress_any_port": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.10",
+        "D3.PC.Im.B.1",
+        "D3.PC.Im.B.2",
+        "D3.PC.Im.B.6",
+        "D4.C.Co.B.2"
+      ]
+    },
+    "ec2_networkacl_allow_ingress_tcp_port_22": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_networkacl_allow_ingress_tcp_port_3389": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_networkacl_unused": {
+      "nist_csf": [
+        "PR.IR-01",
+        "PR.PS-01"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_all_ports": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.AA-06",
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10",
+        "PR.IR-01",
+        "PR.PS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_any_port": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.5",
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "2.2.5",
+        "A1.1.3"
+      ],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_high_risk_tcp_ports": {
+      "nist_csf": [
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [
+        "CC6.6",
+        "CC7.2"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.10",
+        "D3.PC.Im.B.1",
+        "D3.PC.Im.B.2",
+        "D3.PC.Im.B.6",
+        "D4.C.Co.B.2"
+      ]
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_3389": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_cassandra_7199_9160_8888": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_elasticsearch_kibana_9200_9300_5601": {
+      "nist_csf": [
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_ftp_20_21": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_kafka_9092": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_memcached_11211": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_mongodb_27017_27018": {
+      "nist_csf": [
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_mysql_3306": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_oracle_1521_2483": {
+      "nist_csf": [
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_postgres_5432": {
+      "nist_csf": [
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_redis_6379": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_sql_server_1433_1434": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_telnet_23": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_allow_wide_open_public_ipv4": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "ec2_securitygroup_default_restrict_traffic": {
+      "nist_csf": [
+        "PR.IR-01",
+        "PR.PS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Im.B.1",
+        "D3.PC.Im.B.2",
+        "D3.PC.Im.B.6",
+        "D4.C.Co.B.2"
+      ]
+    },
+    "ec2_securitygroup_not_used": {
+      "nist_csf": [
+        "PR.IR-01",
+        "PR.PS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ec2_transitgateway_auto_accept_vpc_attachments": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "ffiec": []
+    },
+    "ecr_repositories_lifecycle_policy_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.2.1",
+        "3.3.1.1",
+        "3.3.1.3",
+        "3.3.2",
+        "3.3.3",
+        "10.5.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ecr_repositories_not_publicly_accessible": {
+      "nist_csf": [
+        "ID.RA-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ecr_repositories_scan_images_on_push_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "11.3.1",
+        "11.3.1.2",
+        "11.3.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ecs_service_fargate_latest_platform_version": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "6.3.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ecs_task_definitions_containers_readonly_access": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1.3",
+        "7.2.1",
+        "7.2.2",
+        "7.2.5",
+        "7.2.6",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4",
+        "10.3.2",
+        "10.6.3",
+        "A1.1.2",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ecs_task_definitions_host_namespace_not_shared": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.4.5"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ecs_task_definitions_host_networking_mode_users": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ecs_task_definitions_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "ecs_task_definitions_no_environment_secrets": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.2.2",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ecs_task_definitions_no_privileged_containers": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "efs_access_point_enforce_root_directory": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "efs_access_point_enforce_user_identity": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "efs_encryption_at_rest_enabled": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.12"
+      ]
+    },
+    "efs_have_backup_enabled": {
+      "nist_csf": [
+        "PR.DS-11",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [
+        "10.3.3"
+      ],
+      "soc2": [
+        "A1.1",
+        "CC7.4"
+      ],
+      "ffiec": []
+    },
+    "eks_cluster_deletion_protection_enabled": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.IR-03",
+        "PR.IR-04",
+        "PR.PS-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "eks_cluster_kms_cmk_encryption_in_secrets_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "eks_cluster_not_publicly_accessible": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "eks_cluster_uses_a_supported_version": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "6.3.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "eks_control_plane_logging_all_types_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "elasticache_cluster_uses_public_subnet": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.3.1",
+        "1.3.2",
+        "1.4.1",
+        "1.4.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "elasticache_redis_cluster_auto_minor_version_upgrades": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "6.3.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "elasticache_redis_cluster_backup_enabled": {
+      "nist_csf": [
+        "PR.DS-11",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [
+        "10.3.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "elasticache_redis_cluster_in_transit_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-02"
+      ],
+      "pci_dss_4": [
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "ffiec": []
+    },
+    "elasticache_redis_cluster_rest_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "elasticbeanstalk_environment_cloudwatch_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "elasticbeanstalk_environment_managed_updates_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "6.3.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "elb_cross_zone_load_balancing_enabled": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.IR-03",
+        "PR.IR-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "elb_desync_mitigation_mode": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "elb_is_in_multiple_az": {
+      "nist_csf": [
+        "PR.IR-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "elb_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1",
+        "CC7.2",
+        "CC7.3",
+        "PI1.2"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.1",
+        "D2.MA.Ma.B.2",
+        "D3.DC.An.B.3",
+        "D3.DC.An.B.4",
+        "D3.DC.Ev.B.1",
+        "D3.PC.Im.B.3",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "elb_ssl_listeners": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.5",
+        "2.2.5",
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.13"
+      ]
+    },
+    "elb_ssl_listeners_use_acm_certificate": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.5",
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "2.2.5",
+        "2.2.7",
+        "3.5.1.1",
+        "3.5.1.3",
+        "3.6.1",
+        "3.6.1.2",
+        "3.6.1.3",
+        "3.6.1.4",
+        "3.7.1",
+        "3.7.2",
+        "3.7.4",
+        "3.7.6",
+        "3.7.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "elbv2_cross_zone_load_balancing_enabled": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.IR-03",
+        "PR.IR-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "elbv2_deletion_protection": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.PS-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D5.IR.Pl.B.6"
+      ]
+    },
+    "elbv2_insecure_ssl_ciphers": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.13"
+      ]
+    },
+    "elbv2_listener_pqc_tls_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.13"
+      ]
+    },
+    "elbv2_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "A1.1",
+        "CC7.2",
+        "CC7.3",
+        "PI1.2"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.1",
+        "D2.MA.Ma.B.2",
+        "D3.DC.An.B.3",
+        "D3.DC.An.B.4",
+        "D3.DC.Ev.B.1",
+        "D3.PC.Im.B.3",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "elbv2_waf_acl_attached": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "6.4.1",
+        "6.4.2"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Im.B.1",
+        "D3.PC.Im.B.2"
+      ]
+    },
+    "emr_cluster_account_public_block_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A1.1.3",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "emr_cluster_master_nodes_no_public_ip": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "eventbridge_bus_cross_account_access": {
+      "nist_csf": [
+        "DE.AE-06",
+        "ID.RA-05",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "eventbridge_bus_exposed": {
+      "nist_csf": [
+        "DE.AE-06",
+        "ID.RA-05",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "eventbridge_schema_registry_cross_account_access": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "firehose_stream_encrypted_at_rest": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "fsx_file_system_copy_tags_to_backups_enabled": {
+      "nist_csf": [
+        "PR.DS-11",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [
+        "10.3.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "glacier_vaults_policy_public_access": {
+      "nist_csf": [
+        "ID.RA-01",
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "glue_data_catalogs_connection_passwords_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "glue_data_catalogs_metadata_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "glue_etl_jobs_amazon_s3_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "PI1.4"
+      ],
+      "ffiec": []
+    },
+    "glue_etl_jobs_cloudwatch_logs_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "PI1.4"
+      ],
+      "ffiec": []
+    },
+    "glue_etl_jobs_job_bookmark_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "glue_etl_jobs_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "A1.1",
+        "PI1.3"
+      ],
+      "ffiec": []
+    },
+    "glue_ml_transform_encrypted_at_rest": {
+      "nist_csf": [
+        "GV.OC-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "guardduty_ec2_malware_protection_enabled": {
+      "nist_csf": [
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "ID.IM-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "guardduty_eks_runtime_monitoring_enabled": {
+      "nist_csf": [
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "ID.IM-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "guardduty_is_enabled": {
+      "nist_csf": [
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09",
+        "ID.IM-03",
+        "ID.RA-01",
+        "PR.PS-02"
+      ],
+      "pci_dss_4": [
+        "11.5.1",
+        "11.5.1.1"
+      ],
+      "soc2": [
+        "CC3.1",
+        "CC3.2",
+        "CC4.2",
+        "CC6.8",
+        "CC7.1",
+        "CC7.2",
+        "CC7.3",
+        "CC7.4"
+      ],
+      "ffiec": [
+        "D1.RM.RA.B.2",
+        "D2.IS.Is.B.1",
+        "D2.TI.Ti.B.1",
+        "D2.TI.Ti.B.2",
+        "D2.TI.Ti.B.3",
+        "D3.DC.An.B.1",
+        "D3.DC.An.B.2",
+        "D3.DC.Ev.B.2",
+        "D3.DC.Ev.B.3",
+        "D3.DC.Th.B.1",
+        "D5.DR.De.B.1",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "guardduty_lambda_protection_enabled": {
+      "nist_csf": [
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "guardduty_no_high_severity_findings": {
+      "nist_csf": [
+        "GV.OV-02"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC3.2",
+        "CC4.2",
+        "CC7.3",
+        "CC7.4"
+      ],
+      "ffiec": [
+        "D3.DC.An.B.1",
+        "D5.ER.Es.B.4"
+      ]
+    },
+    "guardduty_rds_protection_enabled": {
+      "nist_csf": [
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "guardduty_s3_protection_enabled": {
+      "nist_csf": [
+        "DE.CM-01",
+        "DE.CM-03",
+        "DE.CM-06",
+        "DE.CM-09"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_administrator_access_with_mfa": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.RR-02",
+        "PR.AA-05",
+        "PR.PS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_aws_attached_policy_no_administrative_privileges": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02",
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC1.3",
+        "CC6.3"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.1",
+        "D3.PC.Am.B.2",
+        "D3.PC.Am.B.3",
+        "D3.PC.Am.B.6",
+        "D3.PC.Am.B.16",
+        "D3.PC.Im.B.7"
+      ]
+    },
+    "iam_check_saml_providers_sts": {
+      "nist_csf": [
+        "PR.AA-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_customer_attached_policy_no_administrative_privileges": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02",
+        "PR.AA-01",
+        "PR.AA-02",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC1.3",
+        "CC6.3"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.1",
+        "D3.PC.Am.B.2",
+        "D3.PC.Am.B.3",
+        "D3.PC.Am.B.6",
+        "D3.PC.Am.B.16",
+        "D3.PC.Im.B.7"
+      ]
+    },
+    "iam_customer_unattached_policy_no_administrative_privileges": {
+      "nist_csf": [
+        "GV.PO-01",
+        "PR.AA-02",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_group_administrator_access_policy": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02",
+        "GV.SC-02",
+        "PR.AA-01",
+        "PR.AA-02",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_inline_policy_allows_privilege_escalation": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02",
+        "ID.RA-01",
+        "PR.AA-01",
+        "PR.AA-02",
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.PS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC3.3"
+      ],
+      "ffiec": []
+    },
+    "iam_inline_policy_no_administrative_privileges": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC1.3",
+        "CC6.3"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.1",
+        "D3.PC.Am.B.2",
+        "D3.PC.Am.B.3",
+        "D3.PC.Am.B.6",
+        "D3.PC.Am.B.16",
+        "D3.PC.Im.B.7"
+      ]
+    },
+    "iam_inline_policy_no_full_access_to_cloudtrail": {
+      "nist_csf": [
+        "GV.PO-01",
+        "PR.AA-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_inline_policy_no_full_access_to_kms": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02"
+      ],
+      "pci_dss_4": [
+        "3.5.1.1",
+        "3.5.1.3",
+        "3.6.1",
+        "3.6.1.2",
+        "3.6.1.3",
+        "3.6.1.4",
+        "3.7.1",
+        "3.7.2",
+        "3.7.4",
+        "3.7.6",
+        "3.7.7",
+        "4.2.1.1",
+        "7.2.1",
+        "7.2.2",
+        "7.2.3",
+        "7.2.5",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_inline_policy_no_wildcard_marketplace_subscribe": {
+      "nist_csf": [
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.3"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.1"
+      ]
+    },
+    "iam_no_custom_policy_permissive_role_assumption": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_no_root_access_key": {
+      "nist_csf": [
+        "PR.AA-01",
+        "PR.AA-02",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.3",
+        "8.2.1",
+        "8.2.2",
+        "8.2.4",
+        "8.2.5",
+        "8.3.11"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.1",
+        "D3.PC.Am.B.3",
+        "D3.PC.Am.B.8"
+      ]
+    },
+    "iam_password_policy_expires_passwords_within_90_days_or_less": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "8.3.6",
+        "8.6.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_password_policy_lowercase": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.6",
+        "D3.PC.Am.B.7"
+      ]
+    },
+    "iam_password_policy_minimum_length_14": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.6",
+        "D3.PC.Am.B.7"
+      ]
+    },
+    "iam_password_policy_number": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.6",
+        "D3.PC.Am.B.7"
+      ]
+    },
+    "iam_password_policy_symbol": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.6",
+        "D3.PC.Am.B.7"
+      ]
+    },
+    "iam_password_policy_uppercase": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.6",
+        "D3.PC.Am.B.7"
+      ]
+    },
+    "iam_policy_allows_privilege_escalation": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02",
+        "ID.RA-01",
+        "PR.AA-01",
+        "PR.AA-02",
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.PS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_policy_attached_only_to_group_or_roles": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02",
+        "GV.SC-02",
+        "PR.AA-01",
+        "PR.AA-02",
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.PS-01"
+      ],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.5",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.1",
+        "8.2.2",
+        "8.2.4",
+        "8.2.5",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4",
+        "8.3.11"
+      ],
+      "soc2": [
+        "CC1.3"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.1",
+        "D3.PC.Im.B.7"
+      ]
+    },
+    "iam_policy_cloudshell_admin_not_attached": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.3",
+        "7.2.5",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_policy_no_full_access_to_cloudtrail": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02",
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC3.3"
+      ],
+      "ffiec": []
+    },
+    "iam_policy_no_full_access_to_kms": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02",
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [
+        "3.5.1.1",
+        "3.5.1.3",
+        "3.6.1",
+        "3.6.1.2",
+        "3.6.1.3",
+        "3.6.1.4",
+        "3.7.1",
+        "3.7.2",
+        "3.7.4",
+        "3.7.6",
+        "3.7.7",
+        "4.2.1.1",
+        "7.2.1",
+        "7.2.2",
+        "7.2.3",
+        "7.2.5",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_policy_no_wildcard_marketplace_subscribe": {
+      "nist_csf": [
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.3"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.1"
+      ]
+    },
+    "iam_role_access_not_stale_to_bedrock": {
+      "nist_csf": [
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_role_administratoraccess_policy": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02",
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_role_cross_account_readonlyaccess_policy": {
+      "nist_csf": [
+        "GV.RR-02",
+        "GV.SC-02",
+        "PR.AA-02"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_root_credentials_management_enabled": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.RM-04",
+        "GV.RR-02",
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_root_hardware_mfa_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "8.4.1",
+        "8.4.2",
+        "8.4.3"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.3",
+        "D3.PC.Am.B.6",
+        "D3.PC.Am.B.15"
+      ]
+    },
+    "iam_root_mfa_enabled": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.RM-04",
+        "GV.RR-02",
+        "PR.AA-01",
+        "PR.AA-02",
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.PS-01"
+      ],
+      "pci_dss_4": [
+        "8.4.1",
+        "8.4.2",
+        "8.4.3"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.3",
+        "D3.PC.Am.B.6",
+        "D3.PC.Am.B.15"
+      ]
+    },
+    "iam_rotate_access_key_90_days": {
+      "nist_csf": [
+        "PR.AA-02"
+      ],
+      "pci_dss_4": [
+        "8.3.5",
+        "8.3.7",
+        "8.3.9",
+        "8.3.10.1",
+        "8.6.3"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.6"
+      ]
+    },
+    "iam_user_access_not_stale_to_bedrock": {
+      "nist_csf": [
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_user_access_not_stale_to_sagemaker": {
+      "nist_csf": [
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_user_accesskey_unused": {
+      "nist_csf": [
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [
+        "7.2.4",
+        "7.2.5.1",
+        "8.2.6",
+        "A3.4.1"
+      ],
+      "soc2": [
+        "CC1.3"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.6"
+      ]
+    },
+    "iam_user_administrator_access_policy": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.PO-01",
+        "GV.RR-02",
+        "GV.SC-02",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.5",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_user_console_access_unused": {
+      "nist_csf": [
+        "PR.AA-01",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC1.3"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.6"
+      ]
+    },
+    "iam_user_mfa_enabled_console_access": {
+      "nist_csf": [
+        "PR.AA-03"
+      ],
+      "pci_dss_4": [
+        "8.4.1",
+        "8.4.2",
+        "8.4.3"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.6",
+        "D3.PC.Am.B.15"
+      ]
+    },
+    "iam_user_two_active_access_key": {
+      "nist_csf": [
+        "PR.AA-01",
+        "PR.AA-02",
+        "PR.AA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "iam_user_with_temporary_credentials": {
+      "nist_csf": [
+        "PR.AA-02"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "inspector2_active_findings_exist": {
+      "nist_csf": [
+        "GV.OV-02",
+        "ID.IM-03",
+        "ID.RA-01",
+        "PR.PS-02"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "inspector2_is_enabled": {
+      "nist_csf": [
+        "DE.CM-01",
+        "ID.IM-03",
+        "ID.RA-01",
+        "PR.PS-02"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "kafka_cluster_encryption_at_rest_uses_cmk": {
+      "nist_csf": [
+        "GV.OC-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "kafka_cluster_in_transit_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-02"
+      ],
+      "pci_dss_4": [
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "ffiec": []
+    },
+    "kafka_connector_in_transit_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-02"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.7"
+      ],
+      "ffiec": []
+    },
+    "kinesis_stream_data_retention_period": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "C1.2"
+      ],
+      "ffiec": []
+    },
+    "kinesis_stream_encrypted_at_rest": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "PI1.4"
+      ],
+      "ffiec": []
+    },
+    "kms_cmk_not_deleted_unintentionally": {
+      "nist_csf": [
+        "ID.AM-08",
+        "ID.RA-01",
+        "PR.PS-03"
+      ],
+      "pci_dss_4": [
+        "3.5.1.1",
+        "3.5.1.3",
+        "3.6.1",
+        "3.6.1.2",
+        "3.6.1.3",
+        "3.6.1.4",
+        "3.7.1",
+        "3.7.2",
+        "3.7.4",
+        "3.7.6",
+        "3.7.7",
+        "4.2.1.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "kms_cmk_not_multi_region": {
+      "nist_csf": [
+        "ID.RA-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "kms_cmk_rotation_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.7.4",
+        "3.7.5"
+      ],
+      "soc2": [
+        "PI1.5"
+      ],
+      "ffiec": []
+    },
+    "kms_key_enclave_attestation_bypassable_path": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "7.2.1"
+      ],
+      "soc2": [
+        "CC6.3"
+      ],
+      "ffiec": []
+    },
+    "kms_key_enclave_attestation_no_deployment_binding": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.3"
+      ],
+      "ffiec": []
+    },
+    "kms_key_enclave_attestation_not_enforced": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.6.1"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "ffiec": []
+    },
+    "kms_key_enclave_attestation_pcr_mismatch": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.7.1"
+      ],
+      "soc2": [
+        "CC7.1"
+      ],
+      "ffiec": []
+    },
+    "kms_key_enclave_attestation_unknown_image": {
+      "nist_csf": [
+        "DE.CM-01"
+      ],
+      "pci_dss_4": [
+        "10.4.1"
+      ],
+      "soc2": [
+        "CC7.2"
+      ],
+      "ffiec": []
+    },
+    "kms_key_enclave_debug_attestation_detected": {
+      "nist_csf": [
+        "DE.CM-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1"
+      ],
+      "soc2": [
+        "CC7.2"
+      ],
+      "ffiec": []
+    },
+    "macie_automated_sensitive_data_discovery_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "A3.2.5.1",
+        "A3.2.5.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "macie_is_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "A3.2.5.1",
+        "A3.2.5.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "mq_broker_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "neptune_cluster_backup_enabled": {
+      "nist_csf": [
+        "PR.DS-11",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [
+        "10.3.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "neptune_cluster_copy_tags_to_snapshots": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC7.5"
+      ],
+      "ffiec": []
+    },
+    "neptune_cluster_iam_authentication_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.5",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "neptune_cluster_integration_cloudwatch_logs": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "neptune_cluster_public_snapshot": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "neptune_cluster_snapshot_encrypted": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "CC7.5"
+      ],
+      "ffiec": []
+    },
+    "neptune_cluster_storage_encrypted": {
+      "nist_csf": [
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "networkfirewall_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "networkfirewall_policy_default_action_fragmented_packets": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.4.3",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "networkfirewall_policy_default_action_full_packets": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.4.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "networkfirewall_policy_rule_group_associated": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.4.3",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "opensearch_service_domains_access_control_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.5",
+        "7.2.6",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4",
+        "10.6.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "opensearch_service_domains_audit_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.5.1"
+      ],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "opensearch_service_domains_cloudwatch_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.5.1"
+      ],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.1",
+        "D2.MA.Ma.B.2",
+        "D3.DC.An.B.3",
+        "D3.DC.An.B.4"
+      ]
+    },
+    "opensearch_service_domains_encryption_at_rest_enabled": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.12"
+      ]
+    },
+    "opensearch_service_domains_https_communications_enforced": {
+      "nist_csf": [
+        "PR.DS-02"
+      ],
+      "pci_dss_4": [
+        "1.2.5",
+        "2.2.5",
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "opensearch_service_domains_node_to_node_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-01",
+        "PR.DS-02"
+      ],
+      "pci_dss_4": [
+        "1.2.5",
+        "2.2.5",
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.12"
+      ]
+    },
+    "opensearch_service_domains_not_publicly_accessible": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "opensearch_service_domains_updated_to_the_latest_service_software_version": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "6.3.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "organizations_account_part_of_organizations": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.OC-03",
+        "GV.RM-01",
+        "GV.RM-04",
+        "GV.RR-02",
+        "GV.SC-02"
+      ],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.5",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "organizations_delegated_administrators": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.OC-03",
+        "GV.OV-03",
+        "GV.RM-01",
+        "GV.RR-02",
+        "GV.SC-02"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "organizations_opt_out_ai_services_policy": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.OC-03",
+        "GV.RM-01",
+        "GV.RR-02"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "organizations_scp_check_deny_regions": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.OC-03",
+        "GV.OV-03",
+        "GV.RM-01",
+        "GV.RM-04",
+        "GV.RR-02"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "organizations_tags_policies_enabled_and_attached": {
+      "nist_csf": [
+        "GV.OC-03",
+        "GV.OV-03",
+        "GV.RM-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "rds_cluster_deletion_protection": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.IR-03",
+        "PR.IR-04",
+        "PR.PS-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "rds_cluster_iam_authentication_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.5",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "rds_cluster_integration_cloudwatch_logs": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "PI1.3"
+      ],
+      "ffiec": []
+    },
+    "rds_cluster_protected_by_backup_plan": {
+      "nist_csf": [
+        "GV.OC-04",
+        "ID.AM-08",
+        "PR.DS-11",
+        "PR.IR-04",
+        "PR.PS-03",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [
+        "10.3.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "rds_cluster_storage_encrypted": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "PI1.5"
+      ],
+      "ffiec": []
+    },
+    "rds_instance_backup_enabled": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.DS-11",
+        "PR.IR-04",
+        "PR.PS-03",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [
+        "10.3.3"
+      ],
+      "soc2": [
+        "A1.1",
+        "CC7.4"
+      ],
+      "ffiec": [
+        "D1.RM.Rm.B.1",
+        "D5.IR.Pl.B.6"
+      ]
+    },
+    "rds_instance_copy_tags_to_snapshots": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC7.5"
+      ],
+      "ffiec": []
+    },
+    "rds_instance_deletion_protection": {
+      "nist_csf": [
+        "PR.IR-03",
+        "PR.IR-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "C1.1"
+      ],
+      "ffiec": [
+        "D5.IR.Pl.B.6"
+      ]
+    },
+    "rds_instance_enhanced_monitoring_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D5.IR.Pl.B.6"
+      ]
+    },
+    "rds_instance_event_subscription_security_groups": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "rds_instance_iam_authentication_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.5",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "rds_instance_integration_cloudwatch_logs": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1",
+        "CC7.2",
+        "CC7.3",
+        "PI1.3"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.1",
+        "D3.DC.An.B.3",
+        "D3.DC.An.B.4",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "rds_instance_minor_version_upgrade_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "6.3.3"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.CC.PM.B.1",
+        "D3.CC.PM.B.3"
+      ]
+    },
+    "rds_instance_multi_az": {
+      "nist_csf": [
+        "PR.IR-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D1.RM.Rm.B.1",
+        "D5.IR.Pl.B.6"
+      ]
+    },
+    "rds_instance_no_public_access": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A1.1.3",
+        "A3.4.1"
+      ],
+      "soc2": [
+        "CC6.2"
+      ],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "rds_instance_protected_by_backup_plan": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.DS-11",
+        "PR.IR-04",
+        "RC.RP-01"
+      ],
+      "pci_dss_4": [
+        "10.3.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "rds_instance_storage_encrypted": {
+      "nist_csf": [
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "PI1.5"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.12"
+      ]
+    },
+    "rds_instance_transport_encrypted": {
+      "nist_csf": [
+        "PR.DS-02"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "rds_snapshots_encrypted": {
+      "nist_csf": [
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "rds_snapshots_public_access": {
+      "nist_csf": [
+        "ID.RA-01",
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "redshift_cluster_audit_logging": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "CC7.2"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.1",
+        "D2.MA.Ma.B.2",
+        "D3.DC.An.B.4",
+        "D3.DC.Ev.B.1",
+        "D3.PC.Am.B.12",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "redshift_cluster_automated_snapshot": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "10.3.3"
+      ],
+      "soc2": [
+        "A1.1",
+        "CC7.4",
+        "CC7.5"
+      ],
+      "ffiec": [
+        "D1.RM.Rm.B.1"
+      ]
+    },
+    "redshift_cluster_automatic_upgrades": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.CC.PM.B.1",
+        "D3.CC.PM.B.3"
+      ]
+    },
+    "redshift_cluster_encrypted_at_rest": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "redshift_cluster_enhanced_vpc_routing": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.3.1",
+        "1.3.2",
+        "1.4.1",
+        "1.4.2",
+        "1.4.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "redshift_cluster_in_transit_encryption_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.5",
+        "2.2.5",
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "ffiec": []
+    },
+    "redshift_cluster_multi_az_enabled": {
+      "nist_csf": [
+        "PR.IR-04"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "5.3.4",
+        "6.3.3",
+        "8.3.2",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "redshift_cluster_public_access": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A1.1.3",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "route53_dangling_ip_subdomain_takeover": {
+      "nist_csf": [
+        "DE.AE-06",
+        "ID.RA-01",
+        "ID.RA-05"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "route53_public_hosted_zones_cloudwatch_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "s3_access_point_public_access_block": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A1.1.3",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "s3_account_level_public_access_blocks": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A1.1.3",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "s3_bucket_acl_prohibited": {
+      "nist_csf": [
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10"
+      ],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.5",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "s3_bucket_cross_account_access": {
+      "nist_csf": [
+        "ID.RA-01",
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10",
+        "PR.PS-01"
+      ],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.5",
+        "7.2.6",
+        "7.3.1",
+        "7.3.2",
+        "7.3.3",
+        "8.2.7",
+        "8.2.8",
+        "8.3.4",
+        "10.6.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "s3_bucket_cross_region_replication": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.IR-03",
+        "PR.IR-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "s3_bucket_default_encryption": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.DS-01",
+        "PR.PS-03"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "PI1.4"
+      ],
+      "ffiec": [
+        "D3.PC.Am.B.12"
+      ]
+    },
+    "s3_bucket_event_notifications_enabled": {
+      "nist_csf": [
+        "DE.AE-06"
+      ],
+      "pci_dss_4": [
+        "11.5.2",
+        "11.6.1",
+        "12.10.5",
+        "A3.3.1",
+        "A3.5.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "s3_bucket_kms_encryption": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.AA-06",
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10",
+        "PR.IR-01",
+        "PR.PS-03"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "PI1.4"
+      ],
+      "ffiec": []
+    },
+    "s3_bucket_level_public_access_block": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "s3_bucket_lifecycle_enabled": {
+      "nist_csf": [
+        "ID.AM-08",
+        "PR.IR-04",
+        "PR.PS-03"
+      ],
+      "pci_dss_4": [
+        "3.2.1",
+        "3.3.1.1",
+        "3.3.1.3",
+        "3.3.2",
+        "3.3.3",
+        "10.5.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "s3_bucket_no_mfa_delete": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1.3",
+        "8.4.1",
+        "8.4.2",
+        "8.4.3",
+        "10.3.2",
+        "A1.1.2",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "s3_bucket_object_lock": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "10.3.4"
+      ],
+      "soc2": [
+        "PI1.5"
+      ],
+      "ffiec": []
+    },
+    "s3_bucket_object_versioning": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "10.3.4"
+      ],
+      "soc2": [
+        "A1.1",
+        "C1.2",
+        "CC7.4",
+        "PI1.5"
+      ],
+      "ffiec": [
+        "D5.IR.Pl.B.6"
+      ]
+    },
+    "s3_bucket_policy_public_write_access": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "s3_bucket_public_access": {
+      "nist_csf": [
+        "ID.RA-01",
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10",
+        "PR.IR-01",
+        "PR.PS-01"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "3.5.1.3",
+        "10.3.2",
+        "10.3.3",
+        "10.3.4",
+        "A1.1.2",
+        "A1.1.3",
+        "A1.2.1",
+        "A3.4.1"
+      ],
+      "soc2": [
+        "CC6.1"
+      ],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "s3_bucket_public_list_acl": {
+      "nist_csf": [
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "s3_bucket_public_write_acl": {
+      "nist_csf": [
+        "ID.RA-01",
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A1.1.3",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "s3_bucket_secure_transport_policy": {
+      "nist_csf": [
+        "PR.AA-06",
+        "PR.DS-02",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "1.2.5",
+        "2.2.5",
+        "2.2.7",
+        "4.2.1",
+        "4.2.1.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.12",
+        "D3.PC.Am.B.13",
+        "D3.PC.Am.B.15"
+      ]
+    },
+    "s3_bucket_server_access_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1",
+        "CC7.2",
+        "CC7.3"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.1",
+        "D2.MA.Ma.B.2",
+        "D3.DC.An.B.3",
+        "D3.DC.An.B.4",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "s3_bucket_shadow_resource_vulnerability": {
+      "nist_csf": [
+        "ID.RA-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "s3_multi_region_access_point_public_access_block": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "sagemaker_notebook_instance_encryption_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "sagemaker_notebook_instance_root_access_disabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "sagemaker_notebook_instance_vpc_settings_configured": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.1",
+        "1.4.2",
+        "1.4.4",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "sagemaker_notebook_instance_without_direct_internet_access_configured": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A1.1.3",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Im.B.1"
+      ]
+    },
+    "secretsmanager_automatic_rotation_enabled": {
+      "nist_csf": [
+        "ID.IM-03"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.2.2",
+        "8.3.2",
+        "8.3.5",
+        "8.3.7",
+        "8.3.9",
+        "8.3.10.1",
+        "8.6.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "secretsmanager_not_publicly_accessible": {
+      "nist_csf": [
+        "ID.RA-01",
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "secretsmanager_secret_rotated_periodically": {
+      "nist_csf": [
+        "ID.IM-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "secretsmanager_secret_unused": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "7.2.4",
+        "7.2.5.1",
+        "8.2.2",
+        "8.2.6",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "securityhub_enabled": {
+      "nist_csf": [
+        "GV.OC-03",
+        "GV.OV-02",
+        "GV.OV-03",
+        "GV.RM-01",
+        "GV.RM-04"
+      ],
+      "pci_dss_4": [
+        "10.2.1.1",
+        "10.4.1",
+        "10.4.1.1",
+        "10.4.2",
+        "10.6.3",
+        "10.7.1",
+        "10.7.2",
+        "A3.3.1",
+        "A3.5.1"
+      ],
+      "soc2": [
+        "CC3.1",
+        "CC6.8",
+        "CC7.1",
+        "CC7.2",
+        "CC7.3",
+        "CC7.4"
+      ],
+      "ffiec": [
+        "D2.IS.Is.B.1",
+        "D2.TI.Ti.B.1",
+        "D2.TI.Ti.B.2",
+        "D2.TI.Ti.B.3",
+        "D3.DC.An.B.1",
+        "D3.DC.An.B.2",
+        "D3.DC.Ev.B.3",
+        "D3.DC.Th.B.1",
+        "D5.DR.De.B.1",
+        "D5.DR.De.B.3"
+      ]
+    },
+    "servicecatalog_portfolio_shared_within_organization_only": {
+      "nist_csf": [
+        "GV.OC-03",
+        "GV.RM-01"
+      ],
+      "pci_dss_4": [
+        "12.4.2.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "shield_advanced_protection_in_internet_facing_load_balancers": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "11.5.1",
+        "11.5.1.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "sns_subscription_not_using_http_endpoints": {
+      "nist_csf": [
+        "DE.AE-06"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "sns_topics_kms_encryption_at_rest_enabled": {
+      "nist_csf": [
+        "GV.OC-04"
+      ],
+      "pci_dss_4": [
+        "3.5.1",
+        "8.3.2"
+      ],
+      "soc2": [
+        "PI1.4"
+      ],
+      "ffiec": []
+    },
+    "ssm_document_secrets": {
+      "nist_csf": [
+        "ID.RA-01",
+        "PR.DS-01",
+        "PR.DS-02",
+        "PR.DS-10"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ssm_documents_set_as_public": {
+      "nist_csf": [
+        "ID.RA-01"
+      ],
+      "pci_dss_4": [
+        "3.5.1.3",
+        "10.3.2",
+        "A1.1.2",
+        "A3.4.1"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "ssm_managed_compliant_patching": {
+      "nist_csf": [
+        "PR.AA-03",
+        "PR.AA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [
+        "6.3.3",
+        "11.3.1",
+        "11.3.1.1",
+        "11.3.1.3"
+      ],
+      "soc2": [
+        "CC3.2",
+        "CC7.1"
+      ],
+      "ffiec": [
+        "D2.TI.Ti.B.2",
+        "D3.CC.PM.B.1",
+        "D3.CC.PM.B.3",
+        "D3.DC.Th.B.1",
+        "D3.PC.Im.B.5"
+      ]
+    },
+    "ssmincidents_enabled_with_plans": {
+      "nist_csf": [
+        "ID.IM-04",
+        "RS.MA-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "stepfunctions_statemachine_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1",
+        "PI1.3"
+      ],
+      "ffiec": []
+    },
+    "storagegateway_fileshare_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "transfer_server_in_transit_encryption_enabled": {
+      "nist_csf": [
+        "PR.DS-02"
+      ],
+      "pci_dss_4": [
+        "1.2.5",
+        "2.2.5"
+      ],
+      "soc2": [
+        "CC6.7"
+      ],
+      "ffiec": []
+    },
+    "transfer_server_pqc_ssh_kex_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": [
+        "D3.PC.Am.B.13"
+      ]
+    },
+    "trustedadvisor_errors_and_warnings": {
+      "nist_csf": [
+        "GV.OC-03",
+        "GV.OV-02",
+        "GV.OV-03",
+        "GV.RM-01",
+        "GV.RM-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "trustedadvisor_premium_support_plan_subscribed": {
+      "nist_csf": [
+        "GV.OC-03",
+        "GV.OV-03",
+        "GV.RM-01",
+        "GV.RM-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "vpc_endpoint_connections_trust_boundaries": {
+      "nist_csf": [
+        "GV.OC-02",
+        "GV.OC-03",
+        "GV.OV-03",
+        "GV.RR-02",
+        "ID.AM-03",
+        "ID.RA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "vpc_endpoint_for_ec2_enabled": {
+      "nist_csf": [
+        "ID.AM-03",
+        "ID.RA-05"
+      ],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.1",
+        "1.4.2",
+        "1.4.4",
+        "1.5.1",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "vpc_endpoint_multi_az_enabled": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.IR-03"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "vpc_flow_logs_enabled": {
+      "nist_csf": [
+        "DE.CM-01",
+        "GV.RM-04",
+        "ID.AM-03",
+        "PR.AA-06",
+        "PR.IR-01",
+        "PR.PS-04"
+      ],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "CC7.2",
+        "CC7.3"
+      ],
+      "ffiec": [
+        "D2.MA.Ma.B.1",
+        "D2.MA.Ma.B.2",
+        "D3.DC.An.B.3",
+        "D3.DC.An.B.4",
+        "D3.DC.Ev.B.1",
+        "D3.DC.Ev.B.3",
+        "D3.PC.Im.B.3"
+      ]
+    },
+    "vpc_peering_routing_tables_with_least_privilege": {
+      "nist_csf": [
+        "ID.RA-05",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "vpc_subnet_different_az": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    },
+    "vpc_subnet_no_public_ip_by_default": {
+      "nist_csf": [
+        "GV.OC-04"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "vpc_subnet_separate_private_public": {
+      "nist_csf": [
+        "GV.OC-04",
+        "PR.IR-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [
+        "CC6.6"
+      ],
+      "ffiec": []
+    },
+    "vpc_vpn_connection_tunnels_up": {
+      "nist_csf": [
+        "PR.IR-03"
+      ],
+      "pci_dss_4": [
+        "1.3.1",
+        "1.3.2",
+        "1.4.1",
+        "1.4.2",
+        "1.4.4"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "waf_global_rule_with_conditions": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "6.4.1",
+        "6.4.2",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "waf_global_rulegroup_not_empty": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "6.4.1",
+        "6.4.2",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "waf_global_webacl_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1",
+        "PI1.2"
+      ],
+      "ffiec": []
+    },
+    "waf_global_webacl_with_rules": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "6.4.1",
+        "6.4.2",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "waf_regional_rule_with_conditions": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "6.4.1",
+        "6.4.2",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "waf_regional_rulegroup_not_empty": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "6.4.1",
+        "6.4.2",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "waf_regional_webacl_with_rules": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "1.2.8",
+        "1.3.1",
+        "1.3.2",
+        "1.4.2",
+        "1.5.1",
+        "6.4.1",
+        "6.4.2",
+        "A1.1.3"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "wafv2_webacl_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "5.3.4",
+        "10.2.1",
+        "10.2.1.1",
+        "10.2.1.2",
+        "10.2.1.3",
+        "10.2.1.4",
+        "10.2.1.5",
+        "10.2.1.6",
+        "10.2.1.7",
+        "10.2.2",
+        "10.3.1",
+        "10.6.3",
+        "A1.2.1"
+      ],
+      "soc2": [
+        "A1.1",
+        "PI1.2"
+      ],
+      "ffiec": []
+    },
+    "wafv2_webacl_rule_logging_enabled": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "10.2.1.1",
+        "10.4.1",
+        "10.4.1.1",
+        "10.4.2",
+        "10.6.3",
+        "10.7.1",
+        "10.7.2",
+        "A3.3.1",
+        "A3.5.1"
+      ],
+      "soc2": [
+        "A1.1"
+      ],
+      "ffiec": []
+    },
+    "wafv2_webacl_with_rules": {
+      "nist_csf": [],
+      "pci_dss_4": [
+        "6.4.1",
+        "6.4.2"
+      ],
+      "soc2": [],
+      "ffiec": []
+    },
+    "wellarchitected_workload_no_high_or_medium_risks": {
+      "nist_csf": [
+        "GV.OC-03",
+        "GV.OV-02",
+        "GV.RM-01"
+      ],
+      "pci_dss_4": [],
+      "soc2": [],
+      "ffiec": []
+    }
+  }
+}

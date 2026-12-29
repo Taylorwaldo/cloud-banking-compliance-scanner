@@ -24,20 +24,20 @@ pip install --upgrade pip
 pip install -r requirements.txt
 
 # Create necessary directories
-mkdir -p reports configs docs tests
+mkdir -p reports
 
 # Make scripts executable
 chmod +x scripts/*.sh
 chmod +x scripts/*.py
-chmod +x tests/*.sh
 
 # Test AWS connection
 if aws sts get-caller-identity &> /dev/null; then
     echo -e "${GREEN}✓ AWS connection successful${NC}"
     aws sts get-caller-identity --output table
 else
-    echo -e "${RED}⚠ Please configure AWS credentials${NC}"
-    echo "Run: aws configure"
+    echo -e "${YELLOW}⚠ No AWS credentials found (not needed for tests or the demo report)${NC}"
+    echo "To scan, use temporary read-only credentials, e.g.: aws sso login --profile <profile>"
+    echo "See SECURITY.md for the recommended setup."
 fi
 
 # Check if Prowler is available system-wide or in venv
@@ -49,7 +49,7 @@ elif venv/bin/prowler --version &> /dev/null 2>&1; then
     venv/bin/prowler -v
 else
     echo -e "${YELLOW}Installing Prowler in virtual environment...${NC}"
-    pip install prowler-cloud
+    pip install "prowler>=5,<6"
     echo -e "${GREEN}✓ Prowler installed${NC}"
 fi
 

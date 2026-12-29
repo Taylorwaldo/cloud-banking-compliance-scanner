@@ -1,215 +1,213 @@
 # Cloud Banking Compliance Scanner
 
-An automated AWS compliance scanner for banking industry requirements (PCI-DSS, SOX, FFIEC). Identifies and remediates security gaps in cloud infrastructure with continuous monitoring capabilities.
+[![Tests](https://github.com/Taylorwaldo/cloud-banking-compliance-scanner/actions/workflows/tests.yml/badge.svg)](https://github.com/Taylorwaldo/cloud-banking-compliance-scanner/actions/workflows/tests.yml)
+[![Secret Scan](https://github.com/Taylorwaldo/cloud-banking-compliance-scanner/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/Taylorwaldo/cloud-banking-compliance-scanner/actions/workflows/secret-scan.yml)
 
-![ScreenRecording2025-10-02at4 37 30PM-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/08e892ef-85d1-4494-96a5-7c6b70a3fbe9)
+Scans an AWS account for security misconfigurations, ranks what an attacker
+would exploit first, and maps every finding to the frameworks banks are
+examined against: **NIST CSF 2.0, PCI DSS 4.0, FFIEC and SOC 2** (used as the
+closest available proxy for SOX IT general controls).
 
-*Scanning AWS infrastructure against FFIEC banking compliance framework*
+**[View the demo report](https://taylorwaldo.github.io/cloud-banking-compliance-scanner/)**
+(built from fictional sample data, no real account information)
 
----
-
-## Quick Start
-
-```bash
-git clone https://github.com/Taylorwaldo/cloud-banking-compliance-scanner.git
-cd cloud-banking-compliance-scanner
-./setup.sh
-aws configure
-./run_scanner.sh ffiec
-```
-
-**Full installation guide:** [Installation Guide](../../wiki/Installation-Guide)
+[![Demo executive report: compliance score, credential exposure rating, remediation plan and NIST CSF 2.0 function view](docs/images/demo-report.png)](https://taylorwaldo.github.io/cloud-banking-compliance-scanner/)
 
 ---
 
-## Project Overview
+## The problem
 
-### What It Does
-- Scans AWS accounts against banking compliance frameworks
-- Generates executive-ready reports in multiple formats
-- Automates weekly compliance monitoring via GitHub Actions
-- Tracks security improvements over time
+Most cloud breaches do not start with an exotic exploit. They start with basic
+misconfigurations: an access key that was never rotated, an admin policy
+attached to a user, a database password sitting in a Lambda environment
+variable, logging that was never turned on. Attackers now use automated and
+AI-assisted tooling to find and use these gaps within minutes of getting any
+foothold.
 
-### Supported Frameworks
-- **FFIEC** - Federal Financial Institutions Examination Council
-- **PCI-DSS 3.2.1** - Payment Card Industry Data Security Standard
-- **SOX/SOC2** - Sarbanes-Oxley Act
-- **CIS 2.0** - Center for Internet Security Benchmarks
+Banks also have to show examiners and auditors that their controls work.
+A raw scanner output with hundreds of findings does not answer the questions
+they ask: *What is our risk? What do we fix first? Which requirement does this
+gap affect?*
 
-**Details:** [Compliance Frameworks](../../wiki/Compliance-Frameworks)
+## What this project does
 
----
+1. **Scans** an AWS account with [Prowler](https://github.com/prowler-cloud/prowler)
+   using a read-only role.
+2. **Scores** the results: a compliance score and grade, plus a separate
+   **credential exposure rating** for stale keys, admin access attached to
+   users, and plain-text secrets.
+3. **Ranks** failed controls by severity and number of affected resources, and
+   turns them into a remediation plan ordered by urgency.
+4. **Maps** each failed control to NIST CSF 2.0 (function, category,
+   subcategory), PCI DSS 4.0, FFIEC CAT and SOC 2.
+5. **Reports** in three formats: an HTML executive report, Markdown and JSON.
+   Reports never include resource ARNs or account IDs.
 
 ## Architecture
 
 ```mermaid
-flowchart TB
-    subgraph Manual["👤 Manual Execution"]
-        CMD1["./run_scanner.sh ffiec"]
-        CMD2["python3 scripts/generate_summary.py"]
-        CMD3["python3 scripts/generate_before_after.py"]
+flowchart LR
+    subgraph AWS["AWS account"]
+        RES["IAM, S3, CloudTrail, Lambda,<br/>EC2, RDS, KMS, Config..."]
     end
-    
-    subgraph AWS["☁️ AWS Account"]
-        CREDS[("AWS Credentials<br/>~/.aws/credentials")]
-        RESOURCES["AWS Resources<br/>IAM | S3 | CloudTrail<br/>CloudWatch | Config"]
+
+    subgraph Auth["Authentication"]
+        OIDC["GitHub OIDC or SSO<br/>temporary credentials"]
+        ROLE["Read-only IAM role<br/>SecurityAudit + ViewOnlyAccess"]
     end
-    
-    subgraph Scanner["🔍 Prowler Scanner"]
-        PROWLER["prowler aws<br/>--compliance ffiec_aws<br/>--output-formats json-ocsf html"]
+
+    subgraph Scan["Scan"]
+        RUN["run_scanner.sh<br/>ffiec | pci-dss | sox | exposure"]
+        PROWLER["Prowler"]
+        OCSF[("OCSF JSON findings")]
     end
-    
-    subgraph RawOutput["📄 Raw Scan Output"]
-        OCSF["reports/<br/>ffiec_TIMESTAMP.ocsf.json<br/>(NDJSON format)"]
-        HTML1["reports/<br/>ffiec_TIMESTAMP.html"]
+
+    subgraph Engine["Python risk engine"]
+        PARSE["Parse and validate<br/>(fails closed on bad input)"]
+        SCORE["Compliance score + grade<br/>Credential exposure rating"]
+        MAP["Framework mapping<br/>NIST CSF 2.0, PCI DSS 4.0,<br/>FFIEC, SOC 2"]
     end
-    
-    subgraph Processing["⚙️ Python Processing"]
-        PARSER["generate_summary.py<br/>- parse_prowler_ocsf_json()<br/>- calculate_risk_score()<br/>- categorize_banking_findings()"]
+
+    subgraph Out["Reports"]
+        HTML["HTML executive report"]
+        MD["Markdown + JSON summary"]
     end
-    
-    subgraph FinalReports["📊 Executive Reports"]
-        JSON["reports/<br/>executive_summary_TIMESTAMP.json"]
-        MD["reports/<br/>executive_summary_TIMESTAMP.md"]
-        DASH["reports/<br/>compliance_dashboard.html"]
-        COMPARE["reports/<br/>before_after_comparison.html<br/>(Static - hardcoded values)"]
-    end
-    
-    subgraph Automation["🤖 GitHub Actions"]
-        TRIGGER["Triggers:<br/>- schedule: '0 2 * * 1'<br/>- push: main<br/>- workflow_dispatch"]
-        WORKFLOW[".github/workflows/<br/>compliance-scan.yml"]
-        ARTIFACTS["GitHub Artifacts<br/>(Downloadable reports)"]
-    end
-    
-    CMD1 --> PROWLER
-    CREDS -.->|Authentication| PROWLER
-    PROWLER -->|Scans| RESOURCES
-    PROWLER -->|Generates| OCSF
-    PROWLER -->|Generates| HTML1
-    
-    OCSF -->|Reads| PARSER
-    CMD2 --> PARSER
-    PARSER -->|Writes| JSON
-    PARSER -->|Writes| MD
-    PARSER -->|Writes| DASH
-    
-    CMD3 -->|Creates| COMPARE
-    
-    TRIGGER -.->|Executes| WORKFLOW
-    WORKFLOW -.->|Runs| PROWLER
-    JSON -.->|Uploads| ARTIFACTS
-    MD -.->|Uploads| ARTIFACTS
-    DASH -.->|Uploads| ARTIFACTS
-    HTML1 -.->|Uploads| ARTIFACTS
-    
-    style Manual fill:#fff3cd,stroke:#856404,stroke-width:3px,color:#000
-    style AWS fill:#ff9999,stroke:#333,stroke-width:2px,color:#000
-    style Scanner fill:#99ccff,stroke:#333,stroke-width:2px,color:#000
-    style RawOutput fill:#e6ccff,stroke:#333,stroke-width:2px,color:#000
-    style Processing fill:#99ff99,stroke:#333,stroke-width:2px,color:#000
-    style FinalReports fill:#ffff99,stroke:#333,stroke-width:2px,color:#000
-    style Automation fill:#d3d3d3,stroke:#333,stroke-width:2px,color:#000
+
+    OIDC --> ROLE --> PROWLER
+    RUN --> PROWLER
+    PROWLER -->|read-only API calls| RES
+    PROWLER --> OCSF --> PARSE --> SCORE --> HTML
+    PARSE --> MAP --> HTML
+    SCORE --> MD
+    MAP --> MD
 ```
 
-**Technical deep dive:** [Architecture](../../wiki/Architecture)
+| Component | Purpose |
+|---|---|
+| `scripts/banking_compliance_scanner.sh` | Runs Prowler for the chosen framework, then builds the summary |
+| `scripts/generate_summary.py` | Parses OCSF output, scores it, ranks findings, writes Markdown and JSON |
+| `scripts/exposure_checks.py` | The credential and secret exposure checks and their remediation guidance |
+| `scripts/framework_mapping.py` | Looks up each check's framework requirements |
+| `scripts/build_framework_map.py` | Generates `configs/framework_map.json` from Prowler and NIST's CSF 2.0 catalog |
+| `scripts/generate_html_report.py` | Renders the self-contained HTML executive report |
+| `infra/github-oidc-role.yaml` | CloudFormation for the read-only scan role and GitHub OIDC trust |
 
----
+## Quick start
 
-## Real-World Results
+### Try it without an AWS account
 
-### Initial Security Assessment
-
-<img width="701" height="740" alt="Screenshot 2025-10-03 at 10 16 10 AM" src="https://github.com/user-attachments/assets/f0c1ece8-3a3e-41fd-b042-b59257f64bb5" />
-
-*Initial scan: 0% compliance, 29 security failures*
-
-### Transformation Achieved
-
-<img width="852" height="650" alt="comparison" src="https://github.com/user-attachments/assets/d35abb89-cc03-438f-a8b2-aada54832d32" />
-
-*Post-remediation: 61.29% compliance, 38 security controls passed*
-**Remediation steps:** [Remediation Playbook](../../wiki/Remediation-Playbook)
-
-### Impact Metrics
-
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| Compliance Score | 0% | 61.29% | +61.29% |
-| Failed Checks | 29 | 24 | -17.24% |
-| Critical Issues | 2 | 0 | -100% |
-| Scan Time | 5 min | 4 min | Consistent |
-
-> [!NOTE]
-> The before/after visualization uses a simplified grading scale (C = 60-79%). Production reports use stricter banking-grade thresholds where scores below 70% indicate critical failures. See [Grading and Scoring](../../wiki/Grading-and-Scoring) for details.
-
----
-
-## Business Value
-
-- 70% reduction in audit preparation time
-- 100% visibility into compliance gaps
-- Real-time detection of configuration drift
-- Executive-ready compliance reporting
-
----
-
-## Usage
-
-### Run a Scan
 ```bash
-./run_scanner.sh ffiec          # Banking regulations
-./run_scanner.sh pci-dss        # Payment card security
-./run_scanner.sh quick-test     # Fast 3-check test
+git clone https://github.com/Taylorwaldo/cloud-banking-compliance-scanner.git
+cd cloud-banking-compliance-scanner
+pip install -r requirements-dev.txt
 ```
 
-### View Reports
+Run the unit tests:
+
 ```bash
-./scripts/view_report.sh list   # List all reports
-./scripts/view_report.sh open   # Open latest HTML
+python3 -m pytest
 ```
 
-**API documentation:** [API Reference](../../wiki/API-Reference)
+Build the HTML report from the sample scan, then open `site/index.html`:
 
----
+```bash
+python3 scripts/generate_html_report.py --input samples/sample_scan.ocsf.json --output site/index.html --sample
+```
 
-## Output Formats
+### Scan a real AWS account
 
-- `.ocsf.json` - Raw Prowler findings (OCSF format)
-- `.html` - Visual compliance dashboard
-- `executive_summary_*.md` - Executive-readable summary
-- `compliance/*.csv` - Detailed compliance matrix
+Use temporary credentials for an identity with only the `SecurityAudit` and
+`ViewOnlyAccess` policies (see [SECURITY.md](SECURITY.md)).
 
----
+```bash
+./setup.sh
+```
 
-## Documentation
+```bash
+aws sso login --profile <your-profile>
+```
 
-- [Installation Guide](../../wiki/Installation-Guide) - Setup instructions
-- [Architecture](../../wiki/Architecture) - Technical implementation details
-- [Compliance Frameworks](../../wiki/Compliance-Frameworks) - Framework specifications
-- [Remediation Playbook](../../wiki/Remediation-Playbook) - Fix security issues (How I got from 0% to 61%)
-- [Grading and Scoring](../../wiki/Grading-and-Scoring) - How scores are calculated
-- [API Reference](../../wiki/API-Reference) - Script usage and parameters
+```bash
+AWS_PROFILE=<your-profile> ./run_scanner.sh ffiec
+```
 
----
+Other options: `pci-dss`, `sox`, `cis`, `exposure`, `quick-test`, `all-banking`.
+Reports are written to `reports/`. Build the HTML report from a real scan with
+`python3 scripts/generate_html_report.py --input reports/<scan>.ocsf.json --output reports/report.html`.
 
-## Tech Stack
+## Security design
 
-- **Prowler 5.12.0** - AWS security scanner (80+ checks)
-- **Python 3** - Report generation and data processing
-- **Bash** - Orchestration and automation
-- **GitHub Actions** - CI/CD automation
-- **OCSF Format** - Standardized security event schema
+This tool reads security configuration, so it is built to need as little
+trust as possible.
 
----
+- **Read-only access.** The scan role has only the AWS managed `SecurityAudit`
+  and `ViewOnlyAccess` policies. It cannot change or delete anything.
+- **No stored keys.** GitHub Actions authenticates with OIDC and gets
+  temporary credentials that expire within an hour. The role trusts only this
+  repository's `main` branch.
+- **No sensitive data in reports, git or CI artifacts.** Raw scan output is
+  git-ignored. Reports omit ARNs and account IDs. CI uploads only the summary.
+- **Secret scanning.** Every push and pull request runs gitleaks across the
+  full git history.
+- **Fails closed.** Empty or unreadable scan output is an error, never a
+  passing score.
+- **Safe reports.** Scan content is HTML-escaped and only http(s) links are
+  rendered, so a malicious resource name cannot inject script into the report.
+
+Full details and the one-time AWS setup: [SECURITY.md](SECURITY.md).
+
+## Frameworks covered
+
+| Framework | Source of the mapping | Notes |
+|---|---|---|
+| NIST CSF 2.0 | Prowler's NIST data, translated with NIST's official CSF 2.0 catalog | Prowler's file still uses withdrawn CSF 1.1 IDs; they are converted to current 2.0 subcategories using NIST's own crosswalk |
+| PCI DSS 4.0 | Prowler `pci_4.0_aws` | Shown as real requirement numbers (e.g. 8.4.2) |
+| FFIEC CAT | Prowler `ffiec_aws` | Cybersecurity Assessment Tool statement IDs |
+| SOC 2 | Prowler `soc2_aws` | Prowler has no SOX framework; SOC 2 criteria are the closest proxy for SOX IT general controls |
+| CIS AWS Foundations | Prowler `cis_2.0_aws` | Available as a scan option |
+
+Mappings show which requirements a check provides evidence for. They are not a
+full assessment of any framework: policy and process controls still need
+manual review.
+
+## How scoring works
+
+- **Compliance score:** passed resource results divided by passed plus failed,
+  times 100. Manual checks are excluded. Grades: A+ at 95, A at 90, B at 80,
+  C at 70, F below 70.
+- **Credential exposure rating:** the worst severity among failed exposure
+  checks, or "Not assessed" if the scan did not include them. Weighted points
+  (critical 10, high 7, medium 4, low 1 per affected resource) support trend
+  tracking.
+- **Remediation plan:** exposure fixes first, then other gaps, ordered by
+  priority and timeline.
+
+## Testing
+
+84 unit tests cover OCSF parsing, scoring, grade boundaries, exposure rating,
+framework mapping data quality (for example, no withdrawn CSF 1.1 IDs) and
+HTML output safety. They run on every push and pull request on Python 3.10
+and 3.12.
+
+## Project background
+
+I first ran this against my own AWS sandbox in 2025. Prowler's FFIEC scan
+found 28 failed checks, mostly CloudTrail logging, CloudWatch monitoring and
+IAM (including root MFA). That account has since been closed, so the demo uses
+fictional sample data built from real Prowler check definitions.
+
+While improving the project I found and fixed a bug in my own report
+generator: it misread Prowler's output format and reported an unreadable scan
+as 100% compliant. The fix, and the tests that now prevent it, are why the
+engine fails closed.
+
+## Roadmap
+
+- Summarize all frameworks in one combined `all-banking` report
+- Trend view comparing scans over time
+- Map findings to MITRE ATT&CK techniques alongside the compliance frameworks
+- Multi-account scanning through AWS Organizations
 
 ## License
 
-MIT License - See [LICENSE](LICENSE) for details.
-
----
-
-## Author
-
-**Taylor Waldo**  
-[LinkedIn](https://www.linkedin.com/in/taylor-j-waldo/) | [GitHub](https://github.com/Taylorwaldo)
- 
+MIT. See [LICENSE](LICENSE).

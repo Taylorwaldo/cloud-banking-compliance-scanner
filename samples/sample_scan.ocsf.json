@@ -1,0 +1,2109 @@
+[
+    {
+        "message": "Root account has MFA enabled: FAIL for root.",
+        "metadata": {
+            "event_code": "iam_root_mfa_enabled",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "root: does not meet the check requirement.",
+        "finding_info": {
+            "title": "Root account has MFA enabled",
+            "desc": "**AWS root user** with active credentials is assessed for **MFA activation**. The evaluation considers whether the root identity has a password or access keys and whether **MFA is enabled**.\n\n*If centralized root access is enabled in Organizations, the presence of individual root credentials is also noted.*",
+            "uid": "prowler-aws-iam_root_mfa_enabled-123456789012-us-east-1-root"
+        },
+        "risk_details": "Without **MFA**, compromise of the root password or access keys can lead to full **account takeover**. An attacker with root can disable protections, steal or delete data, change billing, and create persistent admins, undermining confidentiality, integrity, and availability.",
+        "remediation": {
+            "desc": "Enable **MFA** for the root user, preferably **hardware-based** or a dedicated, managed device. Remove root access keys and avoid using root for daily tasks. Apply **least privilege** with IAM Identity Center for admins, and use Organizations to **centralize root access** and eliminate long-lived root credentials.",
+            "references": [
+                "https://hub.prowler.com/check/iam_root_mfa_enabled"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:root",
+                "name": "root",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "Root account has no active access keys: PASS for root.",
+        "metadata": {
+            "event_code": "iam_no_root_access_key",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "root: meets the check requirement.",
+        "finding_info": {
+            "title": "Root account has no active access keys",
+            "desc": "**AWS root user** is evaluated for **active access keys**. It identifies whether the root identity has one or two programmatic credentials and notes when organization-level root credential management is present.",
+            "uid": "prowler-aws-iam_no_root_access_key-123456789012-us-east-1-root"
+        },
+        "risk_details": "**Root access keys** provide unrestricted API access. If exposed or misused, attackers can:\n- Turn off logging and alter policies (**integrity**)\n- Read or export data (**confidentiality**)\n- Delete resources and lock out admins (**availability**)\nLong-lived keys can persist and may bypass console-only MFA.",
+        "remediation": {
+            "desc": "Delete and prohibit **root access keys**. Use **IAM roles** and temporary credentials with **least privilege** for all automation. Enable **MFA on root**, limit root to break-glass use, and continuously monitor for any new root keys. *Where applicable*, apply organization-wide controls to enforce this.",
+            "references": [
+                "https://hub.prowler.com/check/iam_no_root_access_key"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:root",
+                "name": "root",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user does not have AdministratorAccess policy attached: FAIL for ci-deploy.",
+        "metadata": {
+            "event_code": "iam_user_administrator_access_policy",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "ci-deploy: does not meet the check requirement.",
+        "finding_info": {
+            "title": "IAM user does not have AdministratorAccess policy attached",
+            "desc": "**IAM users** are evaluated for a direct attachment of the AWS managed policy `AdministratorAccess`. The finding identifies identities where this policy appears among the user's attached policies.",
+            "uid": "prowler-aws-iam_user_administrator_access_policy-123456789012-us-east-1-ci-deploy"
+        },
+        "risk_details": "Assigning an IAM user full admin rights concentrates power in long-lived credentials. If compromised, attackers gain:\n- **Confidentiality**: read/export all data\n- **Integrity**: change configs, policies, code\n- **Availability**: delete resources, disrupt services\nAlso enables persistence and uncontrolled spend.",
+        "remediation": {
+            "desc": "Remove direct `AdministratorAccess` from users.\n- Apply **least privilege** with scoped policies\n- Use **federation** and **roles** for temporary admin access\n- Enforce **separation of duties** and approvals\n- Add guardrails (SCPs, permissions boundaries)\n- Require **MFA** and rotate any remaining long-lived credentials",
+            "references": [
+                "https://hub.prowler.com/check/iam_user_administrator_access_policy"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:ci-deploy",
+                "name": "ci-deploy",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user does not have AdministratorAccess policy attached: PASS for analyst-jdoe.",
+        "metadata": {
+            "event_code": "iam_user_administrator_access_policy",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "analyst-jdoe: meets the check requirement.",
+        "finding_info": {
+            "title": "IAM user does not have AdministratorAccess policy attached",
+            "desc": "**IAM users** are evaluated for a direct attachment of the AWS managed policy `AdministratorAccess`. The finding identifies identities where this policy appears among the user's attached policies.",
+            "uid": "prowler-aws-iam_user_administrator_access_policy-123456789012-us-east-1-analyst-jdoe"
+        },
+        "risk_details": "Assigning an IAM user full admin rights concentrates power in long-lived credentials. If compromised, attackers gain:\n- **Confidentiality**: read/export all data\n- **Integrity**: change configs, policies, code\n- **Availability**: delete resources, disrupt services\nAlso enables persistence and uncontrolled spend.",
+        "remediation": {
+            "desc": "Remove direct `AdministratorAccess` from users.\n- Apply **least privilege** with scoped policies\n- Use **federation** and **roles** for temporary admin access\n- Enforce **separation of duties** and approvals\n- Add guardrails (SCPs, permissions boundaries)\n- Require **MFA** and rotate any remaining long-lived credentials",
+            "references": [
+                "https://hub.prowler.com/check/iam_user_administrator_access_policy"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:analyst-jdoe",
+                "name": "analyst-jdoe",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "Lambda function environment variables do not contain secrets: FAIL for payments-reconcile.",
+        "metadata": {
+            "event_code": "awslambda_function_no_secrets_in_variables",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "payments-reconcile: does not meet the check requirement.",
+        "finding_info": {
+            "title": "Lambda function environment variables do not contain secrets",
+            "desc": "AWS Lambda function environment variables are analyzed for content that resembles **secrets** (API keys, tokens, passwords). Pattern-based detection highlights potential hardcoded credentials present in the function's environment.",
+            "uid": "prowler-aws-awslambda_function_no_secrets_in_variables-123456789012-us-east-1-payments-reconcile"
+        },
+        "risk_details": "Secrets in Lambda environment variables weaken **confidentiality**: users with config read access, runtime introspection, or logs may obtain them. Exposure can grant access to downstream systems, enable **lateral movement**, and allow tampering, impacting **integrity** and **availability**.",
+        "remediation": {
+            "desc": "Do not store secrets in environment variables or code. Use **AWS Secrets Manager** or **Parameter Store** with encryption, fetch at runtime using **least privilege** IAM, and prefer short-lived creds via **IAM roles**.\n\nRotate keys, limit configuration read access, and apply **defense in depth** with logging and alerts for secret access.",
+            "references": [
+                "https://hub.prowler.com/check/awslambda_function_no_secrets_in_variables"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:awslambda:us-east-1:123456789012:payments-reconcile",
+                "name": "payments-reconcile",
+                "region": "us-east-1",
+                "type": "AwsLambdaFunction",
+                "group": {
+                    "name": "awslambda"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "Lambda function environment variables do not contain secrets: PASS for statement-export.",
+        "metadata": {
+            "event_code": "awslambda_function_no_secrets_in_variables",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "statement-export: meets the check requirement.",
+        "finding_info": {
+            "title": "Lambda function environment variables do not contain secrets",
+            "desc": "AWS Lambda function environment variables are analyzed for content that resembles **secrets** (API keys, tokens, passwords). Pattern-based detection highlights potential hardcoded credentials present in the function's environment.",
+            "uid": "prowler-aws-awslambda_function_no_secrets_in_variables-123456789012-us-east-1-statement-export"
+        },
+        "risk_details": "Secrets in Lambda environment variables weaken **confidentiality**: users with config read access, runtime introspection, or logs may obtain them. Exposure can grant access to downstream systems, enable **lateral movement**, and allow tampering, impacting **integrity** and **availability**.",
+        "remediation": {
+            "desc": "Do not store secrets in environment variables or code. Use **AWS Secrets Manager** or **Parameter Store** with encryption, fetch at runtime using **least privilege** IAM, and prefer short-lived creds via **IAM roles**.\n\nRotate keys, limit configuration read access, and apply **defense in depth** with logging and alerts for secret access.",
+            "references": [
+                "https://hub.prowler.com/check/awslambda_function_no_secrets_in_variables"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:awslambda:us-east-1:123456789012:statement-export",
+                "name": "statement-export",
+                "region": "us-east-1",
+                "type": "AwsLambdaFunction",
+                "group": {
+                    "name": "awslambda"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "ECS task definition has no secrets in environment variables: PASS for loan-api:7.",
+        "metadata": {
+            "event_code": "ecs_task_definitions_no_environment_secrets",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "loan-api:7: meets the check requirement.",
+        "finding_info": {
+            "title": "ECS task definition has no secrets in environment variables",
+            "desc": "**ECS task definitions** are analyzed for **plaintext secrets** placed in container `environment` variables. It identifies values that resemble credentials (keys, tokens, passwords) within container definitions.",
+            "uid": "prowler-aws-ecs_task_definitions_no_environment_secrets-123456789012-us-east-1-loan-api:7"
+        },
+        "risk_details": "Exposed secrets in env vars undermine confidentiality via logs, task metadata, and introspection.\n\nWith container or read-only API access, attackers can reuse credentials to read databases, modify records (integrity), pivot to other services, and trigger outages or unauthorized costs (availability).",
+        "remediation": {
+            "desc": "Store secrets in **AWS Secrets Manager** or **SSM Parameter Store** and inject them at runtime instead of plaintext env vars.\n\nApply **least privilege** via task roles, enable regular **rotation**, avoid logging secret values, and prefer **ephemeral credentials** for downstream services.",
+            "references": [
+                "https://hub.prowler.com/check/ecs_task_definitions_no_environment_secrets"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:ecs:us-east-1:123456789012:loan-api:7",
+                "name": "loan-api:7",
+                "region": "us-east-1",
+                "type": "AwsEcsTaskDefinition",
+                "group": {
+                    "name": "ecs"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user does not have active access keys older than 90 days: FAIL for ci-deploy.",
+        "metadata": {
+            "event_code": "iam_rotate_access_key_90_days",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "ci-deploy: does not meet the check requirement.",
+        "finding_info": {
+            "title": "IAM user does not have active access keys older than 90 days",
+            "desc": "**IAM user access keys** are assessed via the credential report. For each active key, the `last_rotated` timestamp is compared to `90 days`; keys exceeding this age are identified. Users without keys or with only recent rotations are noted.",
+            "uid": "prowler-aws-iam_rotate_access_key_90_days-123456789012-us-east-1-ci-deploy"
+        },
+        "risk_details": "Long-lived access keys widen the attack window. If a key is leaked in code, logs, or tooling, lack of rotation keeps it valid for abuse, enabling unauthorized API calls, data exfiltration, and tampering. This degrades **confidentiality** and **integrity** and can impact **availability** and cost through destructive or excessive operations.",
+        "remediation": {
+            "desc": "Apply **least privilege** and limit static credentials:\n- Rotate active access keys at or before `90 days`\n- Prefer **IAM roles** with short-lived tokens\n- Maintain only one active key during rotation; delete the old one\n- Monitor `last_used` and remove dormant keys\n- Automate alerts and periodic reviews of key age",
+            "references": [
+                "https://hub.prowler.com/check/iam_rotate_access_key_90_days"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:ci-deploy",
+                "name": "ci-deploy",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user does not have active access keys older than 90 days: FAIL for reporting-svc.",
+        "metadata": {
+            "event_code": "iam_rotate_access_key_90_days",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "reporting-svc: does not meet the check requirement.",
+        "finding_info": {
+            "title": "IAM user does not have active access keys older than 90 days",
+            "desc": "**IAM user access keys** are assessed via the credential report. For each active key, the `last_rotated` timestamp is compared to `90 days`; keys exceeding this age are identified. Users without keys or with only recent rotations are noted.",
+            "uid": "prowler-aws-iam_rotate_access_key_90_days-123456789012-us-east-1-reporting-svc"
+        },
+        "risk_details": "Long-lived access keys widen the attack window. If a key is leaked in code, logs, or tooling, lack of rotation keeps it valid for abuse, enabling unauthorized API calls, data exfiltration, and tampering. This degrades **confidentiality** and **integrity** and can impact **availability** and cost through destructive or excessive operations.",
+        "remediation": {
+            "desc": "Apply **least privilege** and limit static credentials:\n- Rotate active access keys at or before `90 days`\n- Prefer **IAM roles** with short-lived tokens\n- Maintain only one active key during rotation; delete the old one\n- Monitor `last_used` and remove dormant keys\n- Automate alerts and periodic reviews of key age",
+            "references": [
+                "https://hub.prowler.com/check/iam_rotate_access_key_90_days"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:reporting-svc",
+                "name": "reporting-svc",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user does not have active access keys older than 90 days: PASS for analyst-jdoe.",
+        "metadata": {
+            "event_code": "iam_rotate_access_key_90_days",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "analyst-jdoe: meets the check requirement.",
+        "finding_info": {
+            "title": "IAM user does not have active access keys older than 90 days",
+            "desc": "**IAM user access keys** are assessed via the credential report. For each active key, the `last_rotated` timestamp is compared to `90 days`; keys exceeding this age are identified. Users without keys or with only recent rotations are noted.",
+            "uid": "prowler-aws-iam_rotate_access_key_90_days-123456789012-us-east-1-analyst-jdoe"
+        },
+        "risk_details": "Long-lived access keys widen the attack window. If a key is leaked in code, logs, or tooling, lack of rotation keeps it valid for abuse, enabling unauthorized API calls, data exfiltration, and tampering. This degrades **confidentiality** and **integrity** and can impact **availability** and cost through destructive or excessive operations.",
+        "remediation": {
+            "desc": "Apply **least privilege** and limit static credentials:\n- Rotate active access keys at or before `90 days`\n- Prefer **IAM roles** with short-lived tokens\n- Maintain only one active key during rotation; delete the old one\n- Monitor `last_used` and remove dormant keys\n- Automate alerts and periodic reviews of key age",
+            "references": [
+                "https://hub.prowler.com/check/iam_rotate_access_key_90_days"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:analyst-jdoe",
+                "name": "analyst-jdoe",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user does not have unused access keys older than 45 days: FAIL for legacy-etl.",
+        "metadata": {
+            "event_code": "iam_user_accesskey_unused",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "legacy-etl: does not meet the check requirement.",
+        "finding_info": {
+            "title": "IAM user does not have unused access keys older than 45 days",
+            "desc": "**IAM users** are evaluated for **active access keys** whose `last-used` timestamp exceeds `max_unused_access_keys_days` (default `45`). Users without access keys, or whose keys were used within this window, are reported separately.",
+            "uid": "prowler-aws-iam_user_accesskey_unused-123456789012-us-east-1-legacy-etl"
+        },
+        "risk_details": "Active yet unused keys expand the attack surface. If leaked, adversaries gain API access for data exfiltration, unauthorized changes, and resource abuse, harming **confidentiality**, **integrity**, and **availability**. Stale credentials also enable persistence and unexpected cost spikes.",
+        "remediation": {
+            "desc": "Disable or delete **unused access keys** promptly and prefer **IAM roles** with temporary credentials. Enforce **least privilege**, rotation, and time-bounded access. Monitor `last-used` metadata and automate deactivation of idle keys. Use federation/SSO to avoid long-lived user keys.",
+            "references": [
+                "https://hub.prowler.com/check/iam_user_accesskey_unused"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:legacy-etl",
+                "name": "legacy-etl",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user does not have unused access keys older than 45 days: PASS for ci-deploy.",
+        "metadata": {
+            "event_code": "iam_user_accesskey_unused",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "ci-deploy: meets the check requirement.",
+        "finding_info": {
+            "title": "IAM user does not have unused access keys older than 45 days",
+            "desc": "**IAM users** are evaluated for **active access keys** whose `last-used` timestamp exceeds `max_unused_access_keys_days` (default `45`). Users without access keys, or whose keys were used within this window, are reported separately.",
+            "uid": "prowler-aws-iam_user_accesskey_unused-123456789012-us-east-1-ci-deploy"
+        },
+        "risk_details": "Active yet unused keys expand the attack surface. If leaked, adversaries gain API access for data exfiltration, unauthorized changes, and resource abuse, harming **confidentiality**, **integrity**, and **availability**. Stale credentials also enable persistence and unexpected cost spikes.",
+        "remediation": {
+            "desc": "Disable or delete **unused access keys** promptly and prefer **IAM roles** with temporary credentials. Enforce **least privilege**, rotation, and time-bounded access. Monitor `last-used` metadata and automate deactivation of idle keys. Use federation/SSO to avoid long-lived user keys.",
+            "references": [
+                "https://hub.prowler.com/check/iam_user_accesskey_unused"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:ci-deploy",
+                "name": "ci-deploy",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user console access is disabled, used within the configured inactivity period, or never used: PASS for analyst-jdoe.",
+        "metadata": {
+            "event_code": "iam_user_console_access_unused",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "analyst-jdoe: meets the check requirement.",
+        "finding_info": {
+            "title": "IAM user console access is disabled, used within the configured inactivity period, or never used",
+            "desc": "**IAM users** with console access are evaluated by `password_last_used`. Inactivity beyond `max_console_access_days` (default `45`) marks **stale console access**.\n\n*Users without console access are excluded*.",
+            "uid": "prowler-aws-iam_user_console_access_unused-123456789012-us-east-1-analyst-jdoe"
+        },
+        "risk_details": "**Dormant console credentials** stay valid and invite **password spraying**, **credential stuffing**, and breach reuse. Compromise yields interactive access for data discovery/exfiltration and unauthorized IAM or resource changes, degrading **confidentiality** and **integrity**, and risking **availability**.",
+        "remediation": {
+            "desc": "Remove or disable console passwords for users inactive beyond your window (e.g., `45` days). Prefer roles or federation over long-lived IAM users. Enforce **least privilege**, require **MFA** for remaining console users, and run periodic reviews and deprovisioning to prevent unused credentials.",
+            "references": [
+                "https://hub.prowler.com/check/iam_user_console_access_unused"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:analyst-jdoe",
+                "name": "analyst-jdoe",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user has no inline or attached policies: FAIL for ci-deploy.",
+        "metadata": {
+            "event_code": "iam_policy_attached_only_to_group_or_roles",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 2,
+        "severity": "Low",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "ci-deploy: does not meet the check requirement.",
+        "finding_info": {
+            "title": "IAM user has no inline or attached policies",
+            "desc": "**IAM users** have identity-based policies attached directly (managed or inline) instead of inheriting permissions via **groups** or **roles**.",
+            "uid": "prowler-aws-iam_policy_attached_only_to_group_or_roles-123456789012-us-east-1-ci-deploy"
+        },
+        "risk_details": "Directly attached user policies hinder centralized control and cause privilege creep. If a user is compromised, excessive rights enable data exposure, resource tampering, and lateral movement, harming **confidentiality** and **integrity**. Revocation is error-prone, weakening **separation of duties** and auditability.",
+        "remediation": {
+            "desc": "Assign permissions to **groups** (humans) and **roles** (workloads); avoid user-attached policies. Enforce **least privilege**, prefer federation and temporary credentials, and use tags or **permissions boundaries** to constrain scope. Review regularly to remove direct user policies and right-size access.",
+            "references": [
+                "https://hub.prowler.com/check/iam_policy_attached_only_to_group_or_roles"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:ci-deploy",
+                "name": "ci-deploy",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user has no inline or attached policies: FAIL for legacy-etl.",
+        "metadata": {
+            "event_code": "iam_policy_attached_only_to_group_or_roles",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 2,
+        "severity": "Low",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "legacy-etl: does not meet the check requirement.",
+        "finding_info": {
+            "title": "IAM user has no inline or attached policies",
+            "desc": "**IAM users** have identity-based policies attached directly (managed or inline) instead of inheriting permissions via **groups** or **roles**.",
+            "uid": "prowler-aws-iam_policy_attached_only_to_group_or_roles-123456789012-us-east-1-legacy-etl"
+        },
+        "risk_details": "Directly attached user policies hinder centralized control and cause privilege creep. If a user is compromised, excessive rights enable data exposure, resource tampering, and lateral movement, harming **confidentiality** and **integrity**. Revocation is error-prone, weakening **separation of duties** and auditability.",
+        "remediation": {
+            "desc": "Assign permissions to **groups** (humans) and **roles** (workloads); avoid user-attached policies. Enforce **least privilege**, prefer federation and temporary credentials, and use tags or **permissions boundaries** to constrain scope. Review regularly to remove direct user policies and right-size access.",
+            "references": [
+                "https://hub.prowler.com/check/iam_policy_attached_only_to_group_or_roles"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:legacy-etl",
+                "name": "legacy-etl",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user has no inline or attached policies: PASS for analyst-jdoe.",
+        "metadata": {
+            "event_code": "iam_policy_attached_only_to_group_or_roles",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 2,
+        "severity": "Low",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "analyst-jdoe: meets the check requirement.",
+        "finding_info": {
+            "title": "IAM user has no inline or attached policies",
+            "desc": "**IAM users** have identity-based policies attached directly (managed or inline) instead of inheriting permissions via **groups** or **roles**.",
+            "uid": "prowler-aws-iam_policy_attached_only_to_group_or_roles-123456789012-us-east-1-analyst-jdoe"
+        },
+        "risk_details": "Directly attached user policies hinder centralized control and cause privilege creep. If a user is compromised, excessive rights enable data exposure, resource tampering, and lateral movement, harming **confidentiality** and **integrity**. Revocation is error-prone, weakening **separation of duties** and auditability.",
+        "remediation": {
+            "desc": "Assign permissions to **groups** (humans) and **roles** (workloads); avoid user-attached policies. Enforce **least privilege**, prefer federation and temporary credentials, and use tags or **permissions boundaries** to constrain scope. Review regularly to remove direct user policies and right-size access.",
+            "references": [
+                "https://hub.prowler.com/check/iam_policy_attached_only_to_group_or_roles"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:analyst-jdoe",
+                "name": "analyst-jdoe",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user has MFA enabled for console access or no console password is set: PASS for analyst-jdoe.",
+        "metadata": {
+            "event_code": "iam_user_mfa_enabled_console_access",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "analyst-jdoe: meets the check requirement.",
+        "finding_info": {
+            "title": "IAM user has MFA enabled for console access or no console password is set",
+            "desc": "**IAM users** that have a console password are expected to have **multi-factor authentication** enabled. The evaluation identifies users who can sign in to the AWS Management Console but do not have an active MFA device associated.",
+            "uid": "prowler-aws-iam_user_mfa_enabled_console_access-123456789012-us-east-1-analyst-jdoe"
+        },
+        "risk_details": "Without **MFA**, a stolen or brute-forced password grants full interactive access. Attackers can: - Change policies or keys - Exfiltrate data - Create backdoor users - Disable logging. This enables account takeover, threatens confidentiality and integrity, and can disrupt availability.",
+        "remediation": {
+            "desc": "Enforce **MFA** for all console-capable IAM users; prefer **phishing-resistant** authenticators (FIDO2/security keys) and register backups. Remove console passwords for users that don't need them and favor **federation/SSO**. Apply least privilege and require MFA for sensitive actions to prevent unauthorized changes.",
+            "references": [
+                "https://hub.prowler.com/check/iam_user_mfa_enabled_console_access"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:analyst-jdoe",
+                "name": "analyst-jdoe",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM user has MFA enabled for console access or no console password is set: PASS for auditor-asmith.",
+        "metadata": {
+            "event_code": "iam_user_mfa_enabled_console_access",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "auditor-asmith: meets the check requirement.",
+        "finding_info": {
+            "title": "IAM user has MFA enabled for console access or no console password is set",
+            "desc": "**IAM users** that have a console password are expected to have **multi-factor authentication** enabled. The evaluation identifies users who can sign in to the AWS Management Console but do not have an active MFA device associated.",
+            "uid": "prowler-aws-iam_user_mfa_enabled_console_access-123456789012-us-east-1-auditor-asmith"
+        },
+        "risk_details": "Without **MFA**, a stolen or brute-forced password grants full interactive access. Attackers can: - Change policies or keys - Exfiltrate data - Create backdoor users - Disable logging. This enables account takeover, threatens confidentiality and integrity, and can disrupt availability.",
+        "remediation": {
+            "desc": "Enforce **MFA** for all console-capable IAM users; prefer **phishing-resistant** authenticators (FIDO2/security keys) and register backups. Remove console passwords for users that don't need them and favor **federation/SSO**. Apply least privilege and require MFA for sensitive actions to prevent unauthorized changes.",
+            "references": [
+                "https://hub.prowler.com/check/iam_user_mfa_enabled_console_access"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:auditor-asmith",
+                "name": "auditor-asmith",
+                "region": "us-east-1",
+                "type": "AwsIamUser",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "IAM password policy requires passwords to be at least 14 characters long: FAIL for password-policy.",
+        "metadata": {
+            "event_code": "iam_password_policy_minimum_length_14",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "password-policy: does not meet the check requirement.",
+        "finding_info": {
+            "title": "IAM password policy requires passwords to be at least 14 characters long",
+            "desc": "**IAM password policy** is assessed for the **minimum password length** setting, confirming it meets `>= 14` characters for IAM console users.",
+            "uid": "prowler-aws-iam_password_policy_minimum_length_14-123456789012-us-east-1-password-policy"
+        },
+        "risk_details": "Low minimum length reduces entropy, easing **brute force** and **credential stuffing**. Compromised IAM users enable console access, unauthorized changes, and lateral movement, leading to data exposure (confidentiality) and tampering (integrity).",
+        "remediation": {
+            "desc": "Set the **minimum password length** to `>= 14` (prefer `16+`).\n- Require mixed character types and prevent reuse\n- Enforce **MFA** for all console users\n- Prefer SSO over local IAM users\n- Apply least privilege and monitor authentication events",
+            "references": [
+                "https://hub.prowler.com/check/iam_password_policy_minimum_length_14"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:iam:us-east-1:123456789012:password-policy",
+                "name": "password-policy",
+                "region": "us-east-1",
+                "type": "AwsIamPasswordPolicy",
+                "group": {
+                    "name": "iam"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "Region has at least one CloudTrail trail logging: FAIL for no-trail.",
+        "metadata": {
+            "event_code": "cloudtrail_multi_region_enabled",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "no-trail: does not meet the check requirement.",
+        "finding_info": {
+            "title": "Region has at least one CloudTrail trail logging",
+            "desc": "**AWS CloudTrail** has at least one trail with `logging` enabled in every region. A **multi-region trail** or a regional trail counts for coverage in that region.",
+            "uid": "prowler-aws-cloudtrail_multi_region_enabled-123456789012-us-east-1-no-trail"
+        },
+        "risk_details": "Missing coverage in any region creates **visibility gaps**.\n\nAttackers can use lesser-monitored regions to run API actions, hide **unauthorized changes**, and exfiltrate data without audit trails, weakening **detective controls**, hindering **forensics**, and delaying response (confidentiality and integrity).",
+        "remediation": {
+            "desc": "Use a **multi-region CloudTrail trail** or per-region trails so `logging` is active in every region, including unused ones.\n\nCentralize logs, enforce **least privilege** to log stores, and add **defense-in-depth** with encryption, integrity validation, and retention. Continuously monitor trail health to catch gaps.",
+            "references": [
+                "https://hub.prowler.com/check/cloudtrail_multi_region_enabled"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:cloudtrail:us-east-1:123456789012:no-trail",
+                "name": "no-trail",
+                "region": "us-east-1",
+                "type": "AwsCloudTrailTrail",
+                "group": {
+                    "name": "cloudtrail"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "CloudTrail trail has log file validation enabled: FAIL for mgmt-events.",
+        "metadata": {
+            "event_code": "cloudtrail_log_file_validation_enabled",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "mgmt-events: does not meet the check requirement.",
+        "finding_info": {
+            "title": "CloudTrail trail has log file validation enabled",
+            "desc": "**AWS CloudTrail trails** are evaluated for **log file integrity validation** being enabled (`LogFileValidationEnabled`).\n\nWhen enabled, CloudTrail generates signed digest files to verify that S3-delivered log files remain unchanged.",
+            "uid": "prowler-aws-cloudtrail_log_file_validation_enabled-123456789012-us-east-1-mgmt-events"
+        },
+        "risk_details": "Without validation, adversaries can alter, forge, or delete audit entries without detection, compromising log **integrity** and non-repudiation.\n\nThis impairs investigations, enables alert evasion, and obscures unauthorized changes across regions or accounts.",
+        "remediation": {
+            "desc": "Enable **log file integrity validation** on all trails (`LogFileValidationEnabled=true`).\n\nEnforce **least privilege** on the logs bucket, retain and protect digest files (e.g., S3 Object Lock/MFA Delete), and monitor validation results to support **defense in depth**.",
+            "references": [
+                "https://hub.prowler.com/check/cloudtrail_log_file_validation_enabled"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:cloudtrail:us-east-1:123456789012:mgmt-events",
+                "name": "mgmt-events",
+                "region": "us-east-1",
+                "type": "AwsCloudTrailTrail",
+                "group": {
+                    "name": "cloudtrail"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "AWS Config recorder is enabled and not in failure state or disabled: FAIL for default.",
+        "metadata": {
+            "event_code": "config_recorder_all_regions_enabled",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "default: does not meet the check requirement.",
+        "finding_info": {
+            "title": "AWS Config recorder is enabled and not in failure state or disabled",
+            "desc": "**AWS accounts** have **AWS Config recorders** active and healthy in each Region. It identifies Regions with no recorder, a disabled recorder, or a recorder in a failure state.",
+            "uid": "prowler-aws-config_recorder_all_regions_enabled-123456789012-us-west-2-default"
+        },
+        "risk_details": "**Gaps in Config recording** create **blind spots**. Changes in unmonitored Regions aren't captured, weakening **integrity** and **auditability**. Adversaries can alter resources or stage assets unnoticed, enabling misconfigurations and delaying **incident response**.",
+        "remediation": {
+            "desc": "Enable **AWS Config** in every Region with continuous recording and maintain healthy recorder status.",
+            "references": [
+                "https://hub.prowler.com/check/config_recorder_all_regions_enabled"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:config:us-west-2:123456789012:default",
+                "name": "default",
+                "region": "us-west-2",
+                "type": "AwsConfigConfigurationRecorder",
+                "group": {
+                    "name": "config"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-west-2"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "AWS Config recorder is enabled and not in failure state or disabled: PASS for default.",
+        "metadata": {
+            "event_code": "config_recorder_all_regions_enabled",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "default: meets the check requirement.",
+        "finding_info": {
+            "title": "AWS Config recorder is enabled and not in failure state or disabled",
+            "desc": "**AWS accounts** have **AWS Config recorders** active and healthy in each Region. It identifies Regions with no recorder, a disabled recorder, or a recorder in a failure state.",
+            "uid": "prowler-aws-config_recorder_all_regions_enabled-123456789012-us-east-1-default"
+        },
+        "risk_details": "**Gaps in Config recording** create **blind spots**. Changes in unmonitored Regions aren't captured, weakening **integrity** and **auditability**. Adversaries can alter resources or stage assets unnoticed, enabling misconfigurations and delaying **incident response**.",
+        "remediation": {
+            "desc": "Enable **AWS Config** in every Region with continuous recording and maintain healthy recorder status.",
+            "references": [
+                "https://hub.prowler.com/check/config_recorder_all_regions_enabled"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:config:us-east-1:123456789012:default",
+                "name": "default",
+                "region": "us-east-1",
+                "type": "AwsConfigConfigurationRecorder",
+                "group": {
+                    "name": "config"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "GuardDuty detector is enabled and not suspended: FAIL for detector.",
+        "metadata": {
+            "event_code": "guardduty_is_enabled",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "detector: does not meet the check requirement.",
+        "finding_info": {
+            "title": "GuardDuty detector is enabled and not suspended",
+            "desc": "**Amazon GuardDuty** detector existence and health are evaluated per Region. It identifies where GuardDuty isn't enabled for the account, where a detector has no status, or where a detector is configured but `suspended`.",
+            "uid": "prowler-aws-guardduty_is_enabled-123456789012-us-east-1-detector"
+        },
+        "risk_details": "Without active **GuardDuty**, threats in CloudTrail, VPC Flow Logs, DNS, S3, EKS, EBS, and Lambda can go unnoticed. Attackers can exfiltrate data, move laterally, and mine crypto, degrading confidentiality, integrity, and availability-especially in unmonitored Regions.",
+        "remediation": {
+            "desc": "Enable and keep **GuardDuty** active in all supported Regions and accounts under a delegated admin. Turn on relevant protection plans and auto-enroll new accounts. Avoid `suspended` detectors, enforce **least privilege** for admins, and integrate findings into response for **defense in depth**.",
+            "references": [
+                "https://hub.prowler.com/check/guardduty_is_enabled"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:guardduty:us-east-1:123456789012:detector",
+                "name": "detector",
+                "region": "us-east-1",
+                "type": "AwsGuardDutyDetector",
+                "group": {
+                    "name": "guardduty"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "Security Hub is enabled with standards or integrations configured: PASS for hub.",
+        "metadata": {
+            "event_code": "securityhub_enabled",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "hub: meets the check requirement.",
+        "finding_info": {
+            "title": "Security Hub is enabled with standards or integrations configured",
+            "desc": "**AWS Security Hub** is `ACTIVE` in the Region and has at least one enabled **security standard** or connected **integration**. Otherwise, it is either not enabled or enabled without standards/integrations.",
+            "uid": "prowler-aws-securityhub_enabled-123456789012-us-east-1-hub"
+        },
+        "risk_details": "Absent **Security Hub coverage** or standards, security signals are fragmented and **control checks** don't run. High-risk findings can be missed or delayed, enabling data exfiltration, persistence, and lateral movement. This reduces **visibility** and undermines **confidentiality, integrity, and availability** across accounts/Regions.",
+        "remediation": {
+            "desc": "- Enable in all required accounts/Regions\n- Turn on relevant **standards** (`AWS FSBP`, `CIS`)\n- Connect AWS and third-party **integrations**\n- Use **central configuration** and **least privilege**\n- Automate triage and monitor continuously for **defense in depth**",
+            "references": [
+                "https://hub.prowler.com/check/securityhub_enabled"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:securityhub:us-east-1:123456789012:hub",
+                "name": "hub",
+                "region": "us-east-1",
+                "type": "AwsSecurityHubHub",
+                "group": {
+                    "name": "securityhub"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "[DEPRECATED] S3 bucket has default server-side encryption (SSE) enabled: PASS for example-bank-statements.",
+        "metadata": {
+            "event_code": "s3_bucket_default_encryption",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "example-bank-statements: meets the check requirement.",
+        "finding_info": {
+            "title": "[DEPRECATED] S3 bucket has default server-side encryption (SSE) enabled",
+            "desc": "[DEPRECATED] **Amazon S3 buckets** have a default **server-side encryption** setting that automatically encrypts new objects using `SSE-S3` or `SSE-KMS`. This evaluates whether a bucket has a default encryption configuration defined.",
+            "uid": "prowler-aws-s3_bucket_default_encryption-123456789012-us-east-1-example-bank-statements"
+        },
+        "risk_details": "Without default encryption, older objects may remain unencrypted and new uploads won't be forced to use `SSE-KMS`. This reduces confidentiality and governance by limiting key audit logs, rotation, and cross-account controls, and increases exposure if data is copied, replicated, or accessed outside intended paths.",
+        "remediation": {
+            "desc": "Enable default encryption on all buckets, preferring `SSE-KMS` for sensitive data to retain key control and auditing. Enforce encryption with restrictive bucket policies, apply **least privilege** to KMS keys with rotation, and re-encrypt existing objects. Use **defense in depth** monitoring to detect drift and noncompliant uploads.",
+            "references": [
+                "https://hub.prowler.com/check/s3_bucket_default_encryption"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:s3:us-east-1:123456789012:example-bank-statements",
+                "name": "example-bank-statements",
+                "region": "us-east-1",
+                "type": "AwsS3Bucket",
+                "group": {
+                    "name": "s3"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "[DEPRECATED] S3 bucket has default server-side encryption (SSE) enabled: PASS for example-bank-logs.",
+        "metadata": {
+            "event_code": "s3_bucket_default_encryption",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "example-bank-logs: meets the check requirement.",
+        "finding_info": {
+            "title": "[DEPRECATED] S3 bucket has default server-side encryption (SSE) enabled",
+            "desc": "[DEPRECATED] **Amazon S3 buckets** have a default **server-side encryption** setting that automatically encrypts new objects using `SSE-S3` or `SSE-KMS`. This evaluates whether a bucket has a default encryption configuration defined.",
+            "uid": "prowler-aws-s3_bucket_default_encryption-123456789012-us-east-1-example-bank-logs"
+        },
+        "risk_details": "Without default encryption, older objects may remain unencrypted and new uploads won't be forced to use `SSE-KMS`. This reduces confidentiality and governance by limiting key audit logs, rotation, and cross-account controls, and increases exposure if data is copied, replicated, or accessed outside intended paths.",
+        "remediation": {
+            "desc": "Enable default encryption on all buckets, preferring `SSE-KMS` for sensitive data to retain key control and auditing. Enforce encryption with restrictive bucket policies, apply **least privilege** to KMS keys with rotation, and re-encrypt existing objects. Use **defense in depth** monitoring to detect drift and noncompliant uploads.",
+            "references": [
+                "https://hub.prowler.com/check/s3_bucket_default_encryption"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:s3:us-east-1:123456789012:example-bank-logs",
+                "name": "example-bank-logs",
+                "region": "us-east-1",
+                "type": "AwsS3Bucket",
+                "group": {
+                    "name": "s3"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "[DEPRECATED] S3 bucket has default server-side encryption (SSE) enabled: PASS for example-bank-reports.",
+        "metadata": {
+            "event_code": "s3_bucket_default_encryption",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "example-bank-reports: meets the check requirement.",
+        "finding_info": {
+            "title": "[DEPRECATED] S3 bucket has default server-side encryption (SSE) enabled",
+            "desc": "[DEPRECATED] **Amazon S3 buckets** have a default **server-side encryption** setting that automatically encrypts new objects using `SSE-S3` or `SSE-KMS`. This evaluates whether a bucket has a default encryption configuration defined.",
+            "uid": "prowler-aws-s3_bucket_default_encryption-123456789012-us-east-1-example-bank-reports"
+        },
+        "risk_details": "Without default encryption, older objects may remain unencrypted and new uploads won't be forced to use `SSE-KMS`. This reduces confidentiality and governance by limiting key audit logs, rotation, and cross-account controls, and increases exposure if data is copied, replicated, or accessed outside intended paths.",
+        "remediation": {
+            "desc": "Enable default encryption on all buckets, preferring `SSE-KMS` for sensitive data to retain key control and auditing. Enforce encryption with restrictive bucket policies, apply **least privilege** to KMS keys with rotation, and re-encrypt existing objects. Use **defense in depth** monitoring to detect drift and noncompliant uploads.",
+            "references": [
+                "https://hub.prowler.com/check/s3_bucket_default_encryption"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:s3:us-east-1:123456789012:example-bank-reports",
+                "name": "example-bank-reports",
+                "region": "us-east-1",
+                "type": "AwsS3Bucket",
+                "group": {
+                    "name": "s3"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "S3 bucket has Block Public Access with IgnorePublicAcls and RestrictPublicBuckets enabled at bucket or account level: FAIL for example-bank-reports.",
+        "metadata": {
+            "event_code": "s3_bucket_level_public_access_block",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "example-bank-reports: does not meet the check requirement.",
+        "finding_info": {
+            "title": "S3 bucket has Block Public Access with IgnorePublicAcls and RestrictPublicBuckets enabled at bucket or account level",
+            "desc": "**Amazon S3 buckets** are evaluated for **Block Public Access** settings, ensuring `ignore_public_acls` and `restrict_public_buckets` are enabled at the bucket or account scope.\n\n*Account-wide protections, when present, are treated as effective for the bucket.*",
+            "uid": "prowler-aws-s3_bucket_level_public_access_block-123456789012-us-east-1-example-bank-reports"
+        },
+        "risk_details": "Absent **S3 Block Public Access**, public ACLs or broad policies can grant Internet or cross-account access.\n- Data disclosure (confidentiality)\n- Object overwrite or uploads (integrity)\n- Deletion or outages from misuse (availability)",
+        "remediation": {
+            "desc": "Enable **Block Public Access** at account and bucket levels with `block_public_acls`, `ignore_public_acls`, `block_public_policy`, and `restrict_public_buckets` set to `true`. Apply **least privilege** and **defense in depth**. *If public access is required*, narrowly scope policies to fixed principals and conditions.",
+            "references": [
+                "https://hub.prowler.com/check/s3_bucket_level_public_access_block"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:s3:us-east-1:123456789012:example-bank-reports",
+                "name": "example-bank-reports",
+                "region": "us-east-1",
+                "type": "AwsS3Bucket",
+                "group": {
+                    "name": "s3"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "S3 bucket has Block Public Access with IgnorePublicAcls and RestrictPublicBuckets enabled at bucket or account level: PASS for example-bank-statements.",
+        "metadata": {
+            "event_code": "s3_bucket_level_public_access_block",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "example-bank-statements: meets the check requirement.",
+        "finding_info": {
+            "title": "S3 bucket has Block Public Access with IgnorePublicAcls and RestrictPublicBuckets enabled at bucket or account level",
+            "desc": "**Amazon S3 buckets** are evaluated for **Block Public Access** settings, ensuring `ignore_public_acls` and `restrict_public_buckets` are enabled at the bucket or account scope.\n\n*Account-wide protections, when present, are treated as effective for the bucket.*",
+            "uid": "prowler-aws-s3_bucket_level_public_access_block-123456789012-us-east-1-example-bank-statements"
+        },
+        "risk_details": "Absent **S3 Block Public Access**, public ACLs or broad policies can grant Internet or cross-account access.\n- Data disclosure (confidentiality)\n- Object overwrite or uploads (integrity)\n- Deletion or outages from misuse (availability)",
+        "remediation": {
+            "desc": "Enable **Block Public Access** at account and bucket levels with `block_public_acls`, `ignore_public_acls`, `block_public_policy`, and `restrict_public_buckets` set to `true`. Apply **least privilege** and **defense in depth**. *If public access is required*, narrowly scope policies to fixed principals and conditions.",
+            "references": [
+                "https://hub.prowler.com/check/s3_bucket_level_public_access_block"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:s3:us-east-1:123456789012:example-bank-statements",
+                "name": "example-bank-statements",
+                "region": "us-east-1",
+                "type": "AwsS3Bucket",
+                "group": {
+                    "name": "s3"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "S3 bucket has Block Public Access with IgnorePublicAcls and RestrictPublicBuckets enabled at bucket or account level: PASS for example-bank-logs.",
+        "metadata": {
+            "event_code": "s3_bucket_level_public_access_block",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "example-bank-logs: meets the check requirement.",
+        "finding_info": {
+            "title": "S3 bucket has Block Public Access with IgnorePublicAcls and RestrictPublicBuckets enabled at bucket or account level",
+            "desc": "**Amazon S3 buckets** are evaluated for **Block Public Access** settings, ensuring `ignore_public_acls` and `restrict_public_buckets` are enabled at the bucket or account scope.\n\n*Account-wide protections, when present, are treated as effective for the bucket.*",
+            "uid": "prowler-aws-s3_bucket_level_public_access_block-123456789012-us-east-1-example-bank-logs"
+        },
+        "risk_details": "Absent **S3 Block Public Access**, public ACLs or broad policies can grant Internet or cross-account access.\n- Data disclosure (confidentiality)\n- Object overwrite or uploads (integrity)\n- Deletion or outages from misuse (availability)",
+        "remediation": {
+            "desc": "Enable **Block Public Access** at account and bucket levels with `block_public_acls`, `ignore_public_acls`, `block_public_policy`, and `restrict_public_buckets` set to `true`. Apply **least privilege** and **defense in depth**. *If public access is required*, narrowly scope policies to fixed principals and conditions.",
+            "references": [
+                "https://hub.prowler.com/check/s3_bucket_level_public_access_block"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:s3:us-east-1:123456789012:example-bank-logs",
+                "name": "example-bank-logs",
+                "region": "us-east-1",
+                "type": "AwsS3Bucket",
+                "group": {
+                    "name": "s3"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "S3 bucket policy denies requests over insecure transport: FAIL for example-bank-reports.",
+        "metadata": {
+            "event_code": "s3_bucket_secure_transport_policy",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "example-bank-reports: does not meet the check requirement.",
+        "finding_info": {
+            "title": "S3 bucket policy denies requests over insecure transport",
+            "desc": "**Amazon S3 buckets** are evaluated for a bucket policy that enforces **secure transport** by denying requests when `aws:SecureTransport` is `false`.\n\nBuckets without this explicit denial, or without a policy, are treated as allowing access over insecure transport.",
+            "uid": "prowler-aws-s3_bucket_secure_transport_policy-123456789012-us-east-1-example-bank-reports"
+        },
+        "risk_details": "HTTP access exposes object data and auth details to **eavesdropping** and **man-in-the-middle** attacks. Captured **pre-signed URLs** can be replayed to exfiltrate data. Traffic can be intercepted or altered, undermining **confidentiality** and **integrity** of S3 content.",
+        "remediation": {
+            "desc": "Enforce **HTTPS-only** access with a bucket policy that denies requests when `aws:SecureTransport=false`.\n\nPrefer **private access** (VPC endpoints or CloudFront with TLS), avoid S3 website endpoints, apply **least privilege**, use short-lived HTTPS **pre-signed URLs**, and monitor logs for insecure access attempts.",
+            "references": [
+                "https://hub.prowler.com/check/s3_bucket_secure_transport_policy"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:s3:us-east-1:123456789012:example-bank-reports",
+                "name": "example-bank-reports",
+                "region": "us-east-1",
+                "type": "AwsS3Bucket",
+                "group": {
+                    "name": "s3"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "S3 bucket policy denies requests over insecure transport: FAIL for example-bank-logs.",
+        "metadata": {
+            "event_code": "s3_bucket_secure_transport_policy",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "example-bank-logs: does not meet the check requirement.",
+        "finding_info": {
+            "title": "S3 bucket policy denies requests over insecure transport",
+            "desc": "**Amazon S3 buckets** are evaluated for a bucket policy that enforces **secure transport** by denying requests when `aws:SecureTransport` is `false`.\n\nBuckets without this explicit denial, or without a policy, are treated as allowing access over insecure transport.",
+            "uid": "prowler-aws-s3_bucket_secure_transport_policy-123456789012-us-east-1-example-bank-logs"
+        },
+        "risk_details": "HTTP access exposes object data and auth details to **eavesdropping** and **man-in-the-middle** attacks. Captured **pre-signed URLs** can be replayed to exfiltrate data. Traffic can be intercepted or altered, undermining **confidentiality** and **integrity** of S3 content.",
+        "remediation": {
+            "desc": "Enforce **HTTPS-only** access with a bucket policy that denies requests when `aws:SecureTransport=false`.\n\nPrefer **private access** (VPC endpoints or CloudFront with TLS), avoid S3 website endpoints, apply **least privilege**, use short-lived HTTPS **pre-signed URLs**, and monitor logs for insecure access attempts.",
+            "references": [
+                "https://hub.prowler.com/check/s3_bucket_secure_transport_policy"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:s3:us-east-1:123456789012:example-bank-logs",
+                "name": "example-bank-logs",
+                "region": "us-east-1",
+                "type": "AwsS3Bucket",
+                "group": {
+                    "name": "s3"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "S3 bucket policy denies requests over insecure transport: PASS for example-bank-statements.",
+        "metadata": {
+            "event_code": "s3_bucket_secure_transport_policy",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "example-bank-statements: meets the check requirement.",
+        "finding_info": {
+            "title": "S3 bucket policy denies requests over insecure transport",
+            "desc": "**Amazon S3 buckets** are evaluated for a bucket policy that enforces **secure transport** by denying requests when `aws:SecureTransport` is `false`.\n\nBuckets without this explicit denial, or without a policy, are treated as allowing access over insecure transport.",
+            "uid": "prowler-aws-s3_bucket_secure_transport_policy-123456789012-us-east-1-example-bank-statements"
+        },
+        "risk_details": "HTTP access exposes object data and auth details to **eavesdropping** and **man-in-the-middle** attacks. Captured **pre-signed URLs** can be replayed to exfiltrate data. Traffic can be intercepted or altered, undermining **confidentiality** and **integrity** of S3 content.",
+        "remediation": {
+            "desc": "Enforce **HTTPS-only** access with a bucket policy that denies requests when `aws:SecureTransport=false`.\n\nPrefer **private access** (VPC endpoints or CloudFront with TLS), avoid S3 website endpoints, apply **least privilege**, use short-lived HTTPS **pre-signed URLs**, and monitor logs for insecure access attempts.",
+            "references": [
+                "https://hub.prowler.com/check/s3_bucket_secure_transport_policy"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:s3:us-east-1:123456789012:example-bank-statements",
+                "name": "example-bank-statements",
+                "region": "us-east-1",
+                "type": "AwsS3Bucket",
+                "group": {
+                    "name": "s3"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "RDS DB instance storage is encrypted at rest: PASS for loans-db.",
+        "metadata": {
+            "event_code": "rds_instance_storage_encrypted",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "loans-db: meets the check requirement.",
+        "finding_info": {
+            "title": "RDS DB instance storage is encrypted at rest",
+            "desc": "**RDS DB instances** are assessed for **KMS-based encryption at rest** (`StorageEncrypted=true`), covering instance storage and derived artifacts such as snapshots, automated backups, and read replicas.",
+            "uid": "prowler-aws-rds_instance_storage_encrypted-123456789012-us-east-1-loans-db"
+        },
+        "risk_details": "Without **encryption at rest**, database files, snapshots, and automated backups remain in plaintext. An attacker with access to copied snapshots, compromised backups, or underlying storage can read sensitive data, causing loss of **confidentiality** and enabling large-scale exfiltration.",
+        "remediation": {
+            "desc": "Enable **encryption at rest** for all RDS instances. Prefer **customer-managed KMS keys** to control rotation and fine-grained access, applying **least privilege** and **defense in depth**. Restrict key usage, monitor key activity, and manage key lifecycle. Migrate unencrypted instances via encrypted snapshot copy and restore.",
+            "references": [
+                "https://hub.prowler.com/check/rds_instance_storage_encrypted"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:rds:us-east-1:123456789012:loans-db",
+                "name": "loans-db",
+                "region": "us-east-1",
+                "type": "AwsRdsDbInstance",
+                "group": {
+                    "name": "rds"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "RDS instance has backup retention period greater than 0 days: PASS for loans-db.",
+        "metadata": {
+            "event_code": "rds_instance_backup_enabled",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "loans-db: meets the check requirement.",
+        "finding_info": {
+            "title": "RDS instance has backup retention period greater than 0 days",
+            "desc": "**RDS DB instances** are evaluated for **automated backups** by confirming the backup retention period is greater than `0` days, indicating point-in-time recovery is configured.",
+            "uid": "prowler-aws-rds_instance_backup_enabled-123456789012-us-east-1-loans-db"
+        },
+        "risk_details": "Without automated backups, you lose **point-in-time recovery**, impacting **availability** and **integrity**.\n\nAccidental deletes, destructive queries, or compromised accounts can cause unrecoverable data loss and prolonged outages, preventing reliable rollback during incidents.",
+        "remediation": {
+            "desc": "Enable **automated backups** with retention > `0` aligned to RPO/RTO. Regularly test restores to validate **PITR**.\n\nApply **least privilege** to backup access, encrypt snapshots, and replicate critical backups to separate locations for **defense in depth** and resilient recovery.",
+            "references": [
+                "https://hub.prowler.com/check/rds_instance_backup_enabled"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:rds:us-east-1:123456789012:loans-db",
+                "name": "loans-db",
+                "region": "us-east-1",
+                "type": "AwsRdsDbInstance",
+                "group": {
+                    "name": "rds"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "EBS volume is encrypted: FAIL for vol-0example0001.",
+        "metadata": {
+            "event_code": "ec2_ebs_volume_encryption",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "vol-0example0001: does not meet the check requirement.",
+        "finding_info": {
+            "title": "EBS volume is encrypted",
+            "desc": "**EBS volumes** are assessed for **encryption at rest** using **AWS KMS**.\n\nThe finding identifies volumes whose `encrypted` state is disabled, meaning data is stored unencrypted on block storage.",
+            "uid": "prowler-aws-ec2_ebs_volume_encryption-123456789012-us-east-1-vol-0example0001"
+        },
+        "risk_details": "Unencrypted volumes or snapshots can be copied, shared, or recovered and reveal raw data, undermining **confidentiality**.\n\nAdversaries with host or account access can read disks offline, harvest secrets, or alter system images, affecting **integrity** and enabling **lateral movement**.",
+        "remediation": {
+            "desc": "Encrypt all EBS volumes and enable `encryption by default` for new volumes and snapshot copies.\n\nApply **least privilege** to KMS keys, restrict snapshot sharing, and enforce **defense in depth** with policies and templates that prevent creation of unencrypted storage.",
+            "references": [
+                "https://hub.prowler.com/check/ec2_ebs_volume_encryption"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:ec2:us-east-1:123456789012:vol-0example0001",
+                "name": "vol-0example0001",
+                "region": "us-east-1",
+                "type": "AwsEc2Volume",
+                "group": {
+                    "name": "ec2"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "EBS volume is encrypted: FAIL for vol-0example0002.",
+        "metadata": {
+            "event_code": "ec2_ebs_volume_encryption",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "vol-0example0002: does not meet the check requirement.",
+        "finding_info": {
+            "title": "EBS volume is encrypted",
+            "desc": "**EBS volumes** are assessed for **encryption at rest** using **AWS KMS**.\n\nThe finding identifies volumes whose `encrypted` state is disabled, meaning data is stored unencrypted on block storage.",
+            "uid": "prowler-aws-ec2_ebs_volume_encryption-123456789012-us-east-1-vol-0example0002"
+        },
+        "risk_details": "Unencrypted volumes or snapshots can be copied, shared, or recovered and reveal raw data, undermining **confidentiality**.\n\nAdversaries with host or account access can read disks offline, harvest secrets, or alter system images, affecting **integrity** and enabling **lateral movement**.",
+        "remediation": {
+            "desc": "Encrypt all EBS volumes and enable `encryption by default` for new volumes and snapshot copies.\n\nApply **least privilege** to KMS keys, restrict snapshot sharing, and enforce **defense in depth** with policies and templates that prevent creation of unencrypted storage.",
+            "references": [
+                "https://hub.prowler.com/check/ec2_ebs_volume_encryption"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:ec2:us-east-1:123456789012:vol-0example0002",
+                "name": "vol-0example0002",
+                "region": "us-east-1",
+                "type": "AwsEc2Volume",
+                "group": {
+                    "name": "ec2"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "EBS volume is encrypted: PASS for vol-0example0003.",
+        "metadata": {
+            "event_code": "ec2_ebs_volume_encryption",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "vol-0example0003: meets the check requirement.",
+        "finding_info": {
+            "title": "EBS volume is encrypted",
+            "desc": "**EBS volumes** are assessed for **encryption at rest** using **AWS KMS**.\n\nThe finding identifies volumes whose `encrypted` state is disabled, meaning data is stored unencrypted on block storage.",
+            "uid": "prowler-aws-ec2_ebs_volume_encryption-123456789012-us-east-1-vol-0example0003"
+        },
+        "risk_details": "Unencrypted volumes or snapshots can be copied, shared, or recovered and reveal raw data, undermining **confidentiality**.\n\nAdversaries with host or account access can read disks offline, harvest secrets, or alter system images, affecting **integrity** and enabling **lateral movement**.",
+        "remediation": {
+            "desc": "Encrypt all EBS volumes and enable `encryption by default` for new volumes and snapshot copies.\n\nApply **least privilege** to KMS keys, restrict snapshot sharing, and enforce **defense in depth** with policies and templates that prevent creation of unencrypted storage.",
+            "references": [
+                "https://hub.prowler.com/check/ec2_ebs_volume_encryption"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:ec2:us-east-1:123456789012:vol-0example0003",
+                "name": "vol-0example0003",
+                "region": "us-east-1",
+                "type": "AwsEc2Volume",
+                "group": {
+                    "name": "ec2"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "VPC flow logs are enabled: FAIL for vpc-0example01.",
+        "metadata": {
+            "event_code": "vpc_flow_logs_enabled",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "vpc-0example01: does not meet the check requirement.",
+        "finding_info": {
+            "title": "VPC flow logs are enabled",
+            "desc": "**AWS VPCs** have **Flow Logs** configured to capture IP traffic for their network interfaces and deliver records to a logging destination.\n\nVPCs lacking an active flow log configuration are highlighted.",
+            "uid": "prowler-aws-vpc_flow_logs_enabled-123456789012-us-east-1-vpc-0example01"
+        },
+        "risk_details": "Without flow logs, network activity is opaque, hindering detection and investigation of malicious traffic. Attackers can probe, exfiltrate, or move laterally unnoticed, impacting **confidentiality** and **integrity**; outages and misconfigurations are harder to diagnose, reducing **availability**.",
+        "remediation": {
+            "desc": "Enable **VPC Flow Logs** for all VPCs to provide baseline telemetry.\nPrefer capturing at least `REJECT` and, for sensitive networks, `ALL`. Send logs to a centralized, access-controlled destination with retention. Apply **least privilege** to writers/readers and integrate with monitoring for **defense in depth**.",
+            "references": [
+                "https://hub.prowler.com/check/vpc_flow_logs_enabled"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:vpc:us-east-1:123456789012:vpc-0example01",
+                "name": "vpc-0example01",
+                "region": "us-east-1",
+                "type": "AwsEc2Vpc",
+                "group": {
+                    "name": "vpc"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "Security group does not allow ingress from 0.0.0.0/0 or ::/0 to TCP port 22 (SSH): FAIL for sg-0example-bastion.",
+        "metadata": {
+            "event_code": "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "sg-0example-bastion: does not meet the check requirement.",
+        "finding_info": {
+            "title": "Security group does not allow ingress from 0.0.0.0/0 or ::/0 to TCP port 22 (SSH)",
+            "desc": "**EC2 security groups** are assessed for **inbound SSH exposure** by locating ingress rules that allow `TCP 22` from the Internet (`0.0.0.0/0` or `::/0`).\n\nOnly groups in use are considered; sets already flagged for all-port exposure are not repeated.",
+            "uid": "prowler-aws-ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22-123456789012-us-east-1-sg-0example-bastion"
+        },
+        "risk_details": "Exposed **SSH** invites Internet-scale **brute force** and **credential stuffing**. A successful login grants **remote shell**, enabling data theft (confidentiality), code or config tampering (integrity), and cryptomining or service disruption (availability), plus **lateral movement** within the environment.",
+        "remediation": {
+            "desc": "Apply **least privilege** to SSH:\n- Disallow `0.0.0.0/0` and `::/0`; allow only trusted IPs or VPN ranges\n- Prefer **private access** via bastion hosts or AWS Systems Manager Session Manager\n- Enforce **key-based auth**, disable passwords, rotate keys\n- Add **network segmentation** and monitoring for **defense in depth**",
+            "references": [
+                "https://hub.prowler.com/check/ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:ec2:us-east-1:123456789012:sg-0example-bastion",
+                "name": "sg-0example-bastion",
+                "region": "us-east-1",
+                "type": "AwsEc2SecurityGroup",
+                "group": {
+                    "name": "ec2"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "Security group does not allow ingress from 0.0.0.0/0 or ::/0 to TCP port 22 (SSH): PASS for sg-0example-app.",
+        "metadata": {
+            "event_code": "ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "PASS",
+        "status_detail": "sg-0example-app: meets the check requirement.",
+        "finding_info": {
+            "title": "Security group does not allow ingress from 0.0.0.0/0 or ::/0 to TCP port 22 (SSH)",
+            "desc": "**EC2 security groups** are assessed for **inbound SSH exposure** by locating ingress rules that allow `TCP 22` from the Internet (`0.0.0.0/0` or `::/0`).\n\nOnly groups in use are considered; sets already flagged for all-port exposure are not repeated.",
+            "uid": "prowler-aws-ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22-123456789012-us-east-1-sg-0example-app"
+        },
+        "risk_details": "Exposed **SSH** invites Internet-scale **brute force** and **credential stuffing**. A successful login grants **remote shell**, enabling data theft (confidentiality), code or config tampering (integrity), and cryptomining or service disruption (availability), plus **lateral movement** within the environment.",
+        "remediation": {
+            "desc": "Apply **least privilege** to SSH:\n- Disallow `0.0.0.0/0` and `::/0`; allow only trusted IPs or VPN ranges\n- Prefer **private access** via bastion hosts or AWS Systems Manager Session Manager\n- Enforce **key-based auth**, disable passwords, rotate keys\n- Add **network segmentation** and monitoring for **defense in depth**",
+            "references": [
+                "https://hub.prowler.com/check/ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:ec2:us-east-1:123456789012:sg-0example-app",
+                "name": "sg-0example-app",
+                "region": "us-east-1",
+                "type": "AwsEc2SecurityGroup",
+                "group": {
+                    "name": "ec2"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    },
+    {
+        "message": "KMS customer-managed symmetric CMK has automatic rotation enabled: FAIL for alias/example-statements.",
+        "metadata": {
+            "event_code": "kms_cmk_rotation_enabled",
+            "product": {
+                "name": "Prowler",
+                "vendor_name": "Prowler"
+            },
+            "version": "1.5.0"
+        },
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "status_code": "FAIL",
+        "status_detail": "alias/example-statements: does not meet the check requirement.",
+        "finding_info": {
+            "title": "KMS customer-managed symmetric CMK has automatic rotation enabled",
+            "desc": "**Customer-managed KMS symmetric keys** in the `Enabled` state are evaluated to confirm `automatic rotation` of key material is configured",
+            "uid": "prowler-aws-kms_cmk_rotation_enabled-123456789012-us-east-1-alias/example-statements"
+        },
+        "risk_details": "Without **automatic rotation**, long-lived key material increases confidentiality and integrity risk. If a KMS key is exposed, attackers can unwrap data keys and decrypt stored data until the key changes. It also reduces crypto agility and may conflict with mandated rotation policies.",
+        "remediation": {
+            "desc": "Enable **automatic rotation** on customer-managed symmetric KMS keys and choose a rotation period that meets policy. Enforce **least privilege** and **separation of duties** for key administration versus usage. Monitor key lifecycle events and use on-demand rotation when compromise is suspected.",
+            "references": [
+                "https://hub.prowler.com/check/kms_cmk_rotation_enabled"
+            ]
+        },
+        "resources": [
+            {
+                "uid": "arn:aws:kms:us-east-1:123456789012:alias/example-statements",
+                "name": "alias/example-statements",
+                "region": "us-east-1",
+                "type": "AwsKmsKey",
+                "group": {
+                    "name": "kms"
+                }
+            }
+        ],
+        "cloud": {
+            "account": {
+                "uid": "123456789012",
+                "name": "example-bank-sandbox"
+            },
+            "provider": "aws",
+            "region": "us-east-1"
+        },
+        "time_dt": "2026-12-15T14:00:00Z"
+    }
+]
