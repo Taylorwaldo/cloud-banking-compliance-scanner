@@ -11,6 +11,8 @@ closest available proxy for SOX IT general controls).
 **[View the demo report](https://taylorwaldo.github.io/cloud-banking-compliance-scanner/)**
 (built from fictional sample data, no real account information)
 
+[![Demo executive report: compliance score, credential exposure rating, remediation plan and NIST CSF 2.0 function view](docs/images/demo-report.png)](https://taylorwaldo.github.io/cloud-banking-compliance-scanner/)
+
 ---
 
 ## The problem
