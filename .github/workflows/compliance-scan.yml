@@ -1,50 +1,73 @@
 name: Banking Compliance Scan
 
+# Authenticates to AWS with GitHub OIDC: GitHub issues a short-lived signed
+# token for this run, and AWS exchanges it for temporary credentials (valid
+# up to 1 hour) for a read-only IAM role. No AWS access keys are stored in
+# GitHub. See SECURITY.md for the one-time AWS setup.
+#
+# Manual trigger only. To scan weekly once an AWS account is connected,
+# uncomment the schedule below.
+
 on:
-  schedule:
-    - cron: '0 2 * * 1'  # Weekly on Monday at 2 AM
-  push:
-    branches: [ main ]
   workflow_dispatch:
+    inputs:
+      framework:
+        description: "Framework to scan"
+        required: true
+        default: ffiec
+        type: choice
+        options: [ffiec, pci-dss, sox, cis, quick-test]
+  # schedule:
+  #   - cron: '0 2 * * 1'  # Mondays 02:00 UTC
+
+# Least privilege for the GitHub token:
+#   id-token: write  -> lets this job request the OIDC token for AWS
+#   contents: read   -> lets it check out the code; nothing else
+permissions:
+  id-token: write
+  contents: read
 
 jobs:
   compliance-scan:
     runs-on: ubuntu-latest
-    
-    steps:
-    - uses: actions/checkout@v3
-    
-    - name: Configure AWS Credentials
-      uses: aws-actions/configure-aws-credentials@v2
-      with:
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        aws-region: us-east-1
+    # The role ARN is a repository variable, not a secret: an ARN is not a
+    # credential. The trust policy on the role is what restricts access.
+    if: ${{ vars.AWS_ROLE_ARN != '' }}
+    env:
+      PROWLER_VERSION: "5.*"
 
-    - name: Install Prowler
-      run: |
-        pip install prowler
-        prowler --version
-    
-    - name: Run Banking Compliance Scan
-      # Continue even if compliance checks fail
-      continue-on-error: true
-      run: |
-        chmod +x scripts/banking_compliance_scanner.sh
-        ./scripts/banking_compliance_scanner.sh pci-dss
-    
-    - name: Upload Reports
-      # Always upload reports, even if scan failed
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: compliance-reports
-        path: reports/
-    
-    - name: Check Compliance Results
-      if: always()
-      run: |
-        echo "📊 Compliance scan completed. Check the artifacts for detailed reports."
-        if [ -f reports/compliance/*.csv ]; then
-          echo "Reports generated successfully."
-        fi
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC, read-only role)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: gh-compliance-scan-${{ github.run_id }}
+          role-duration-seconds: 3600
+          aws-region: us-east-1
+
+      - name: Confirm identity is the read-only role
+        run: aws sts get-caller-identity --query Arn --output text
+
+      - name: Install Prowler
+        run: |
+          pip install "prowler==${PROWLER_VERSION}"
+          prowler --version
+
+      - name: Run banking compliance scan
+        # The scanner treats Prowler exit code 3 (some checks failed) as a
+        # normal result, so this step only fails on real errors.
+        run: ./scripts/banking_compliance_scanner.sh "${{ inputs.framework }}"
+
+      - name: Upload executive summary
+        # Only the summary is uploaded. Raw Prowler output contains account
+        # IDs, ARNs and resource names and would be downloadable by anyone
+        # who can see this repository's Actions runs.
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: executive-summary
+          path: reports/executive_summary_*
+          if-no-files-found: warn
+          retention-days: 14

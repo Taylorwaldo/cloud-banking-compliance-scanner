@@ -1,0 +1,78 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Read-only IAM role that GitHub Actions can assume through OIDC to run the
+  banking compliance scan. No long-lived access keys are created.
+
+Parameters:
+  GitHubOwner:
+    Type: String
+    Default: Taylorwaldo
+    Description: GitHub user or organization that owns the repository.
+  GitHubRepo:
+    Type: String
+    Default: cloud-banking-compliance-scanner
+    Description: Repository name (without the owner).
+  GitHubBranch:
+    Type: String
+    Default: main
+    Description: Only workflow runs from this branch may assume the role.
+  CreateOIDCProvider:
+    Type: String
+    Default: "true"
+    AllowedValues: ["true", "false"]
+    Description: >
+      Set to false if this AWS account already has the
+      token.actions.githubusercontent.com identity provider (an account can
+      only have one).
+
+Conditions:
+  ShouldCreateProvider: !Equals [!Ref CreateOIDCProvider, "true"]
+
+Resources:
+  # Tells AWS to trust tokens signed by GitHub Actions.
+  GitHubOIDCProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: ShouldCreateProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+      # AWS now validates GitHub's certificate itself; the thumbprint is kept
+      # only for compatibility with older tooling.
+      ThumbprintList:
+        - 6938fd4d98bab03faadb97b34396831e3780aea1
+
+  ComplianceScanRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: github-compliance-scanner-readonly
+      Description: Read-only role for the GitHub Actions compliance scan (OIDC).
+      MaxSessionDuration: 3600   # credentials expire after 1 hour at most
+      # Trust policy: who may assume this role.
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - ShouldCreateProvider
+                - !Ref GitHubOIDCProvider
+                - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                # The token must be meant for AWS STS...
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                # ...and come from this exact repo and branch. Without this
+                # check, ANY GitHub repository could assume the role.
+                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubOwner}/${GitHubRepo}:ref:refs/heads/${GitHubBranch}
+      # Permissions policy: what the role may do. Both are AWS managed,
+      # read-only policies; neither can create, change or delete resources.
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/SecurityAudit
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/job-function/ViewOnlyAccess
+
+Outputs:
+  RoleArn:
+    Description: Save this as the AWS_ROLE_ARN repository variable in GitHub.
+    Value: !GetAtt ComplianceScanRole.Arn

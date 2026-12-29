@@ -96,7 +96,9 @@ GRC interviewers will check these, so keep them correct:
   numbers, not scan data.
 - `configs/banking_checks.txt` is unused and lists check names that no longer
   exist in Prowler.
-- `before_scan.txt` contains a real (closed) account ID and IAM details.
+- The real (closed) account ID and IAM user ID remain in git history (commit
+  7be3355, `before_scan.txt`). No secrets are in history (gitleaks clean).
+- `setup.sh` and the README still tell users to run `aws configure`.
 - `reports/executive_summary_20251002_130435.md` was produced by the old
   parser bug (100% / A+ on unreadable data).
 - No unit tests yet.
