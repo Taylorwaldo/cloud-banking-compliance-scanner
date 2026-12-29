@@ -184,7 +184,7 @@ manual review.
 
 ## Testing
 
-84 unit tests cover OCSF parsing, scoring, grade boundaries, exposure rating,
+86 unit tests cover OCSF parsing, scoring, grade boundaries, exposure rating,
 framework mapping data quality (for example, no withdrawn CSF 1.1 IDs) and
 HTML output safety. They run on every push and pull request on Python 3.10
 and 3.12.

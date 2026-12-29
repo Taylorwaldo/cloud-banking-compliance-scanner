@@ -29,6 +29,12 @@ from generate_summary import ComplianceSummaryGenerator
 
 REPO_URL = 'https://github.com/Taylorwaldo/cloud-banking-compliance-scanner'
 
+# Where the Pages workflow publishes the sample report. Link previews
+# (LinkedIn, Slack) need absolute URLs, so the demo's Open Graph tags use
+# this address and the social image the workflow copies next to index.html.
+DEMO_URL = 'https://taylorwaldo.github.io/cloud-banking-compliance-scanner/'
+SOCIAL_IMAGE = 'social-preview.png'
+
 SEVERITY_LABELS = {
     'critical': 'Critical', 'high': 'High', 'medium': 'Medium',
     'low': 'Low', 'informational': 'Info', 'unknown': 'Unknown',
@@ -322,6 +328,7 @@ a{color:var(--accent)}
 code{font:0.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
 .banner{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warning);border-radius:8px;padding:10px 14px;margin-bottom:20px;font-size:14px}
+.banner p{margin:0}.banner p+p{margin-top:6px}.banner .code-link{font-weight:600;white-space:nowrap}
 header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px}
 header.top h1{margin:0;font-size:26px;letter-spacing:-0.01em}
 header.top .sub{color:var(--ink-2);margin-top:4px}
@@ -431,9 +438,27 @@ JS = '''
 
 def render_page(s, sample, source_name):
     generated = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
-    banner = ('<div class="banner"><strong>Sample data.</strong> This report was generated from a '
-              'fictional scan (account 123456789012) to demonstrate the scanner. '
-              'It contains no real account data.</div>') if sample else ''
+    # Sample mode is the public demo. Visitors often arrive from a resume or
+    # LinkedIn link with no context, so the banner says what the page is,
+    # links to the code, and explains that the low score is by design.
+    banner = (
+        '<div class="banner">'
+        '<p><strong>Demo report.</strong> Sample output from an open-source scanner I built that '
+        'turns Prowler AWS scan results into an executive compliance report. '
+        f'<a class="code-link" href="{REPO_URL}">View the code on GitHub</a></p>'
+        '<p>The scan is fictional (account 123456789012) and contains no real account data. '
+        'The sample account is set up with common misconfigurations to show how findings are '
+        'prioritized, so the low score is expected.</p>'
+        '</div>') if sample else ''
+    # Open Graph tags give the demo a title, description and image when the
+    # link is shared. Real scan reports are private files, so they get none.
+    social = f'''<meta property="og:type" content="website">
+<meta property="og:title" content="Cloud Banking Compliance Scanner: demo report">
+<meta property="og:description" content="AWS security findings scored and mapped to NIST CSF 2.0, PCI DSS 4.0, FFIEC and SOC 2 in an executive report. Built from fictional sample data.">
+<meta property="og:url" content="{DEMO_URL}">
+<meta property="og:image" content="{DEMO_URL}{SOCIAL_IMAGE}">
+<meta name="twitter:card" content="summary_large_image">
+''' if sample else ''
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -441,7 +466,7 @@ def render_page(s, sample, source_name):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<title>Cloud Banking Compliance Report</title>
+{social}<title>Cloud Banking Compliance Report</title>
 <style>{CSS}</style>
 </head>
 <body>

@@ -53,6 +53,9 @@ executive report using the same engine as `generate_summary.py`. All scan
 values are HTML-escaped, only http(s) links are rendered, and ARNs are never
 included. The Pages workflow builds it from `samples/sample_scan.ocsf.json`
 (fictional account 123456789012) and publishes it to GitHub Pages.
+With `--sample` the page gets a demo banner (what it is, a link to the code,
+why the score is low) and Open Graph tags for link previews, using
+`docs/images/social-preview.png`. Real reports get neither.
 
 Scoring: score = PASS / (PASS + FAIL) x 100, higher is better. MANUAL is
 excluded. With no PASS or FAIL results the script fails closed (exits 1)
