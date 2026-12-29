@@ -67,6 +67,7 @@ instead of reporting a score. Never return a default "perfect" score.
 ./run_scanner.sh exposure                   # credential and secret exposure checks
 python3 scripts/generate_html_report.py --input samples/sample_scan.ocsf.json --output site/index.html --sample
 python3 scripts/generate_summary.py --reports-dir reports --timestamp <ts>
+pip install -r requirements-dev.txt && python3 -m pytest   # unit tests (no AWS needed)
 bash -n scripts/banking_compliance_scanner.sh   # syntax check
 python3 scripts/build_framework_map.py --nist-catalog NIST_CSF_v2.0_catalog.json  # rebuild map
 ```
@@ -109,8 +110,9 @@ GRC interviewers will check these, so keep them correct:
 
 - Explain every change so the owner can discuss it in an interview: what
   changed, why, and how it was verified.
-- Verify changes (run the script against sample data, `bash -n`, tests once
-  they exist) and report results honestly.
+- Verify changes (`python3 -m pytest`, `bash -n`, run the scripts against
+  `samples/sample_scan.ocsf.json`) and report results honestly. Add or update
+  tests in `tests/` for any change to parsing, scoring or mapping logic.
 - Do not add features beyond what was asked; note other issues separately.
 
 ## Known issues (as of 2026-12-29)
@@ -127,7 +129,6 @@ GRC interviewers will check these, so keep them correct:
 - `setup.sh` and the README still tell users to run `aws configure`.
 - `reports/executive_summary_20251002_130435.md` was produced by the old
   parser bug (100% / A+ on unreadable data).
-- No unit tests yet.
 - Some checks have no NIST CSF mapping in Prowler's data (for example
   `cloudtrail_multi_region_enabled`); the report shows "Not mapped" rather
   than inventing one. Prowler's `GV.PO-5` has no CSF 2.0 equivalent.
