@@ -31,6 +31,16 @@ Key facts about Prowler's OCSF output:
   not the check result. Never score on them.
 - Severity is `severity_id` (1 informational to 5 critical) and `severity`.
 
+Framework mapping: `scripts/framework_mapping.py` looks up each failed check
+(`metadata.event_code`) in `configs/framework_map.json` to get its NIST CSF
+2.0 function, category and subcategory, PCI DSS 4.0 requirements, SOC 2
+criteria and FFIEC statements. The map is generated, not hand-edited:
+`scripts/build_framework_map.py` builds it from Prowler's framework files and
+translates Prowler's NIST IDs (many are withdrawn CSF 1.1 IDs) through NIST's
+official CSF 2.0 OSCAL catalog. Regenerate it after upgrading Prowler.
+SOC 2 is labeled "SOX ITGC proxy" because Prowler has no SOX framework.
+The summary never includes resource ARNs.
+
 Scoring: score = PASS / (PASS + FAIL) x 100, higher is better. MANUAL is
 excluded. With no PASS or FAIL results the script fails closed (exits 1)
 instead of reporting a score. Never return a default "perfect" score.
@@ -43,6 +53,7 @@ instead of reporting a score. Never return a default "perfect" score.
 ./run_scanner.sh ffiec                      # run a scan (needs AWS access)
 python3 scripts/generate_summary.py --reports-dir reports --timestamp <ts>
 bash -n scripts/banking_compliance_scanner.sh   # syntax check
+python3 scripts/build_framework_map.py --nist-catalog NIST_CSF_v2.0_catalog.json  # rebuild map
 ```
 
 The owner's original AWS account is closed. Development and testing must work
@@ -102,3 +113,6 @@ GRC interviewers will check these, so keep them correct:
 - `reports/executive_summary_20251002_130435.md` was produced by the old
   parser bug (100% / A+ on unreadable data).
 - No unit tests yet.
+- Some checks have no NIST CSF mapping in Prowler's data (for example
+  `cloudtrail_multi_region_enabled`); the report shows "Not mapped" rather
+  than inventing one. Prowler's `GV.PO-5` has no CSF 2.0 equivalent.

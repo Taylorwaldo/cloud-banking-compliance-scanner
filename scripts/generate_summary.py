@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
 Banking Compliance Summary Generator
-Processes Prowler OCSF outputs and creates executive dashboards
+Processes Prowler OCSF outputs and creates an executive summary with a
+compliance score, banking risk categories, and per-check mappings to
+NIST CSF 2.0, PCI DSS 4.0, SOC 2 and FFIEC.
 """
 
 import json
@@ -11,10 +13,19 @@ from datetime import datetime
 from pathlib import Path
 import argparse
 
+from framework_mapping import (
+    CSF_FUNCTIONS, FRAMEWORK_LABELS, get_check_id, load_framework_map, map_check,
+)
+
+# Severity order for sorting findings (most severe first)
+SEVERITY_RANK = {'critical': 0, 'high': 1, 'medium': 2, 'low': 3, 'informational': 4, 'unknown': 5}
+
 class ComplianceSummaryGenerator:
-    def __init__(self, reports_dir, timestamp):
+    def __init__(self, reports_dir, timestamp, framework_map=None):
         self.reports_dir = Path(reports_dir)
         self.timestamp = timestamp
+        # Check -> framework lookup (NIST CSF 2.0, PCI DSS 4.0, SOC 2, FFIEC)
+        self.framework_map = framework_map if framework_map is not None else load_framework_map()
         self.severity_weights = {
             'critical': 10,
             'high': 7,
@@ -286,9 +297,66 @@ class ComplianceSummaryGenerator:
         
         # Add banking-specific recommendations
         summary['recommendations'] = self.get_banking_recommendations(categories, risk_score)
-        
+
+        # Framework mappings: every failed check with its NIST CSF 2.0,
+        # PCI DSS 4.0, SOC 2 and FFIEC references, plus a CSF function rollup
+        summary['failed_check_details'] = self.build_failed_check_details(findings)
+        summary['nist_csf_summary'] = self.summarize_by_csf_function(summary['failed_check_details'])
+
         return summary
-    
+
+    def build_failed_check_details(self, findings):
+        """Group failed findings by Prowler check and attach framework mappings.
+
+        Prowler reports one finding per resource, so one misconfigured check
+        can appear many times. Grouping by check gives one row per control
+        gap, with the number of affected resources.
+
+        Resource identifiers (ARNs) are deliberately left out: this summary is
+        meant to be shareable, and ARNs reveal account IDs and resource names.
+        """
+        grouped = {}
+        for finding in findings:
+            if self.get_status(finding) != 'FAIL':
+                continue
+            check_id = get_check_id(finding) or 'unknown_check'
+            row = grouped.get(check_id)
+            if row is None:
+                row = {
+                    'check_id': check_id,
+                    'title': (finding.get('finding_info') or {}).get('title', check_id),
+                    'severity': self.get_severity_from_ocsf(finding),
+                    'resources_failed': 0,
+                    'mappings': map_check(check_id, self.framework_map),
+                }
+                grouped[check_id] = row
+            row['resources_failed'] += 1
+
+        # Most severe first, then the checks affecting the most resources
+        return sorted(
+            grouped.values(),
+            key=lambda r: (SEVERITY_RANK.get(r['severity'], 5), -r['resources_failed'], r['check_id']),
+        )
+
+    @staticmethod
+    def summarize_by_csf_function(details):
+        """Count failed checks per NIST CSF 2.0 function (all six, in NIST order).
+
+        A check that supports two functions is counted under both, so the
+        function counts can add up to more than the number of failed checks.
+        """
+        rollup = {fn: {'failed_checks': 0, 'resources_failed': 0} for fn in CSF_FUNCTIONS}
+        unmapped = 0
+        for row in details:
+            functions = row['mappings']['csf_functions']
+            if not functions:
+                unmapped += 1
+            for fn in functions:
+                if fn in rollup:
+                    rollup[fn]['failed_checks'] += 1
+                    rollup[fn]['resources_failed'] += row['resources_failed']
+        return {'functions': rollup, 'unmapped_failed_checks': unmapped}
+
     def get_compliance_grade(self, score):
         """Convert score to banking compliance grade"""
         if score >= 95:
@@ -343,6 +411,63 @@ class ComplianceSummaryGenerator:
         
         return recommendations
     
+    @staticmethod
+    def _format_ids(ids, limit=4):
+        """Show up to `limit` IDs in a table cell; the JSON keeps the full list."""
+        if not ids:
+            return 'Not mapped'
+        shown = ', '.join(ids[:limit])
+        extra = len(ids) - limit
+        return f"{shown} (+{extra} more)" if extra > 0 else shown
+
+    def write_framework_sections(self, f, summary):
+        """Write the NIST CSF 2.0 rollup and the per-check framework mapping table."""
+        details = summary.get('failed_check_details', [])
+        csf = summary.get('nist_csf_summary', {})
+
+        f.write("\n## NIST CSF 2.0 Function Summary\n")
+        f.write("Failed checks grouped by NIST CSF 2.0 function. A check that supports "
+                "more than one function is counted under each.\n\n")
+        f.write("| CSF Function | Failed Checks | Affected Resources |\n")
+        f.write("|---|---|---|\n")
+        for fn, counts in csf.get('functions', {}).items():
+            f.write(f"| {fn} | {counts['failed_checks']} | {counts['resources_failed']} |\n")
+        if csf.get('unmapped_failed_checks'):
+            f.write(f"\n{csf['unmapped_failed_checks']} failed check(s) have no NIST CSF "
+                    "mapping in Prowler's framework data.\n")
+
+        f.write("\n## Failed Checks and Framework Mappings\n")
+        if not details:
+            f.write("No failed checks.\n")
+            return
+        f.write("| Severity | Check | Resources | CSF Function | CSF Category | CSF Subcategory "
+                f"| {FRAMEWORK_LABELS['pci_dss_4']} | {FRAMEWORK_LABELS['soc2']} "
+                f"| {FRAMEWORK_LABELS['ffiec']} |\n")
+        f.write("|---|---|---|---|---|---|---|---|---|\n")
+        for row in details:
+            m = row['mappings']
+            cells = [
+                row['severity'].title(),
+                f"{row['title']} (`{row['check_id']}`)",
+                str(row['resources_failed']),
+                self._format_ids(m['csf_functions'], limit=3),
+                self._format_ids(m['csf_categories'], limit=2),
+                self._format_ids([n['id'] for n in m['nist_csf']]),
+                self._format_ids(m['pci_dss_4']),
+                self._format_ids(m['soc2']),
+                self._format_ids(m['ffiec']),
+            ]
+            # A "|" inside a title would break the Markdown table
+            f.write("| " + " | ".join(c.replace('|', '/') for c in cells) + " |\n")
+
+        f.write("\n**Mapping sources:** PCI DSS 4.0, SOC 2 and FFIEC mappings come from "
+                "Prowler's framework definitions. NIST CSF 2.0 mappings come from Prowler's "
+                "NIST data, translated to current CSF 2.0 IDs with NIST's official CSF 2.0 "
+                "catalog (Prowler's file still uses some withdrawn CSF 1.1 IDs). Prowler has "
+                "no SOX framework, so SOC 2 criteria are shown as the closest proxy for SOX "
+                "IT general controls. Mappings show which requirements a check provides "
+                "evidence for; they are not a full assessment of any framework.\n")
+
     def save_summary(self, summary):
         """Save summary in multiple formats"""
         if not summary:
@@ -383,7 +508,9 @@ class ComplianceSummaryGenerator:
                     f.write(f"\n### {rec['priority']} Priority\n")
                     f.write(f"- **Action:** {rec['action']}\n")
                     f.write(f"- **Timeline:** {rec['timeline']}\n")
-            
+
+            self.write_framework_sections(f, summary)
+
             f.write(f"\n## Compliance Status\n")
             f.write(f"This environment currently has a **{summary['overall_risk_score']}% compliance score**, ")
             f.write(f"which indicates **{summary['compliance_grade']}**.\n\n")
@@ -415,14 +542,13 @@ def main():
         print(f"Looking in: {reports_dir}", file=sys.stderr)
         return 1
 
-    # Process the report
-    generator = ComplianceSummaryGenerator(args.reports_dir, args.timestamp)
-
     # NOTE: only the first matching file is summarized. The all-banking scan
     # writes three files; summarizing all of them is a separate fix.
     json_file = json_files[0]
     print(f"Processing: {json_file}")
     try:
+        # Loading the framework map can fail too (missing or corrupt file)
+        generator = ComplianceSummaryGenerator(args.reports_dir, args.timestamp)
         findings = generator.parse_prowler_ocsf_json(json_file)
         summary = generator.generate_executive_summary(findings)
     except (OSError, ValueError) as e:
