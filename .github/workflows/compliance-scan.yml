@@ -16,7 +16,7 @@ on:
         required: true
         default: ffiec
         type: choice
-        options: [ffiec, pci-dss, sox, cis, quick-test]
+        options: [ffiec, pci-dss, sox, cis, exposure, quick-test]
   # schedule:
   #   - cron: '0 2 * * 1'  # Mondays 02:00 UTC
 

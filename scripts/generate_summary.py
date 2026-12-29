@@ -13,6 +13,7 @@ from datetime import datetime
 from pathlib import Path
 import argparse
 
+from exposure_checks import EXPOSURE_CHECKS, EXPOSURE_GROUPS, exposure_group
 from framework_mapping import (
     CSF_FUNCTIONS, FRAMEWORK_LABELS, get_check_id, load_framework_map, map_check,
 )
@@ -132,6 +133,7 @@ class ComplianceSummaryGenerator:
     def categorize_banking_findings(self, findings):
         """Categorize findings by banking domain"""
         categories = {
+            'Credential Exposure': [],
             'Data Protection': [],
             'Access Control': [],
             'Encryption': [],
@@ -187,6 +189,12 @@ class ComplianceSummaryGenerator:
             message = finding.get('message', '')
             search_text += message.lower()
             
+            # Exposure checks are matched by exact check ID, not keywords, so
+            # they always land in their own category
+            if exposure_group(get_check_id(finding)):
+                categories['Credential Exposure'].append(finding)
+                continue
+
             # Categorize based on keywords
             categorized = False
             for category, keywords in keyword_map.items():
@@ -298,6 +306,16 @@ class ComplianceSummaryGenerator:
         # Add banking-specific recommendations
         summary['recommendations'] = self.get_banking_recommendations(categories, risk_score)
 
+        # Credential and secret exposure: scored separately and its
+        # remediation steps go to the top of the recommendations
+        summary['exposure_risk'] = self.score_exposure(findings)
+        # Most urgent first; sorted() is stable, so ties keep exposure items first
+        priority_rank = {'CRITICAL': 0, 'HIGH': 1, 'MEDIUM': 2, 'LOW': 3}
+        summary['recommendations'] = sorted(
+            self.get_exposure_recommendations(summary['exposure_risk']) + summary['recommendations'],
+            key=lambda rec: priority_rank.get(rec['priority'], 4),
+        )
+
         # Framework mappings: every failed check with its NIST CSF 2.0,
         # PCI DSS 4.0, SOC 2 and FFIEC references, plus a CSF function rollup
         summary['failed_check_details'] = self.build_failed_check_details(findings)
@@ -370,6 +388,87 @@ class ComplianceSummaryGenerator:
         else:
             return 'F (Critical - Immediate Action Required)'
     
+    def score_exposure(self, findings):
+        """Score the credential and secret exposure checks.
+
+        - rating: the worst Prowler severity among failed exposure findings
+          (Critical / High / Medium / Low), "None" if every exposure check
+          passed, or "Not assessed" if the scan did not include them. A
+          report must not imply "no exposure" when it never looked.
+        - points: sum of severity weights over failed findings (critical 10,
+          high 7, medium 4, low 1). One finding per affected resource, so
+          more exposed resources means more points. Useful for trends.
+        """
+        assessed = 0
+        points = 0
+        worst = None
+        checks = {}
+
+        for finding in findings:
+            check_id = get_check_id(finding)
+            group = exposure_group(check_id)
+            status = self.get_status(finding)
+            if not group or status not in ('PASS', 'FAIL'):
+                continue
+            assessed += 1
+            if status != 'FAIL':
+                continue
+
+            severity = self.get_severity_from_ocsf(finding)
+            points += self.severity_weights.get(severity, 0)
+            if worst is None or SEVERITY_RANK.get(severity, 5) < SEVERITY_RANK.get(worst, 5):
+                worst = severity
+
+            row = checks.setdefault(check_id, {
+                'check_id': check_id,
+                'group': group,
+                'title': (finding.get('finding_info') or {}).get('title', check_id),
+                'severity': severity,
+                'resources_failed': 0,
+            })
+            row['resources_failed'] += 1
+
+        if assessed == 0:
+            rating = 'Not assessed'
+        elif worst is None:
+            rating = 'None'
+        else:
+            rating = worst.title()
+
+        failed = sorted(checks.values(),
+                        key=lambda r: (SEVERITY_RANK.get(r['severity'], 5), -r['resources_failed']))
+        return {
+            'rating': rating,
+            'points': points,
+            'results_assessed': assessed,
+            'failed_checks': failed,
+        }
+
+    @staticmethod
+    def get_exposure_recommendations(exposure):
+        """One recommendation per exposure group that has failures."""
+        recommendations = []
+        for group_key, group in EXPOSURE_GROUPS.items():
+            rows = [r for r in exposure['failed_checks'] if r['group'] == group_key]
+            if not rows:
+                continue
+            critical = any(r['severity'] == 'critical' for r in rows)
+            if critical:
+                priority = 'CRITICAL'
+            elif group_key == 'direct_admin' and all(r['severity'] == 'low' for r in rows):
+                # Only non-admin policies attached to users: a hygiene issue
+                priority = 'MEDIUM'
+            else:
+                # Stale keys and plain-text secrets are directly usable by an
+                # attacker even when Prowler rates them medium
+                priority = 'HIGH'
+            recommendations.append({
+                'priority': priority,
+                'action': f"{group['label']}: {group['action']}",
+                'timeline': group['timeline_critical'] if critical else group['timeline'],
+            })
+        return recommendations
+
     def get_banking_recommendations(self, categories, risk_score):
         """Generate banking-specific recommendations"""
         recommendations = []
@@ -411,6 +510,30 @@ class ComplianceSummaryGenerator:
         
         return recommendations
     
+    @staticmethod
+    def write_exposure_section(f, exposure):
+        """Write the credential and secret exposure section near the top of the report."""
+        if not exposure:
+            return
+        f.write("## Credential and Secret Exposure\n")
+        f.write(f"**Exposure Risk:** {exposure['rating']} "
+                f"(weighted points: {exposure['points']})\n\n")
+        if exposure['rating'] == 'Not assessed':
+            f.write("This scan did not include the exposure checks. Run "
+                    "`./run_scanner.sh exposure` to assess stale credentials, "
+                    "directly attached admin access and plain-text secrets.\n\n")
+            return
+        if not exposure['failed_checks']:
+            f.write("All exposure checks passed.\n\n")
+            return
+        f.write("| Exposure | Check | Severity | Resources |\n|---|---|---|---|\n")
+        for row in exposure['failed_checks']:
+            label = EXPOSURE_GROUPS[row['group']]['label']
+            title = row['title'].replace('|', '/')
+            f.write(f"| {label} | {title} (`{row['check_id']}`) | "
+                    f"{row['severity'].title()} | {row['resources_failed']} |\n")
+        f.write("\n")
+
     @staticmethod
     def _format_ids(ids, limit=4):
         """Show up to `limit` IDs in a table cell; the JSON keeps the full list."""
@@ -496,6 +619,8 @@ class ComplianceSummaryGenerator:
             f.write(f"- High Priority Issues: {summary['high_findings']}\n")
             f.write(f"- Medium Priority Issues: {summary['medium_findings']}\n")
             f.write(f"- Low Priority Issues: {summary['low_findings']}\n\n")
+
+            self.write_exposure_section(f, summary.get('exposure_risk'))
             
             f.write(f"## Category Breakdown\n")
             for cat, data in summary['categories'].items():

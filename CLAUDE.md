@@ -41,6 +41,13 @@ official CSF 2.0 OSCAL catalog. Regenerate it after upgrading Prowler.
 SOC 2 is labeled "SOX ITGC proxy" because Prowler has no SOX framework.
 The summary never includes resource ARNs.
 
+Exposure checks: `scripts/exposure_checks.py` is the single list of the
+credential and secret exposure checks (stale or unused credentials, admin
+attached directly to users, plain-text secrets). `./run_scanner.sh exposure`
+runs them; the summary scores them as an Exposure Risk rating (worst failed
+severity, or "Not assessed" if they were not scanned) plus weighted points,
+and puts their remediation first in the recommendations.
+
 Scoring: score = PASS / (PASS + FAIL) x 100, higher is better. MANUAL is
 excluded. With no PASS or FAIL results the script fails closed (exits 1)
 instead of reporting a score. Never return a default "perfect" score.
@@ -51,6 +58,7 @@ instead of reporting a score. Never return a default "perfect" score.
 ./setup.sh                                  # create venv, install Prowler
 ./run_scanner.sh list                       # list frameworks
 ./run_scanner.sh ffiec                      # run a scan (needs AWS access)
+./run_scanner.sh exposure                   # credential and secret exposure checks
 python3 scripts/generate_summary.py --reports-dir reports --timestamp <ts>
 bash -n scripts/banking_compliance_scanner.sh   # syntax check
 python3 scripts/build_framework_map.py --nist-catalog NIST_CSF_v2.0_catalog.json  # rebuild map

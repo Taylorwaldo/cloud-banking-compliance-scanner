@@ -37,6 +37,12 @@ if ! command -v prowler &> /dev/null; then
     fi
 fi
 
+# Python from the virtual environment if available
+PYTHON_CMD="python3"
+if [ -f "$PROJECT_ROOT/venv/bin/python3" ]; then
+    PYTHON_CMD="$PROJECT_ROOT/venv/bin/python3"
+fi
+
 # Function: Display banner
 show_banner() {
     echo -e "${GREEN}"
@@ -137,6 +143,21 @@ run_compliance_scan() {
                 --output-directory "$REPORTS_DIR" \
                 --output-filename "quick_test_${TIMESTAMP}" 
             ;;
+        "exposure")
+            # Credential and secret exposure checks. The list lives in
+            # scripts/exposure_checks.py so the scanner and the scoring
+            # always agree on which checks these are.
+            echo -e "${YELLOW}[*] Running credential and secret exposure checks...${NC}"
+            local exposure_checks
+            exposure_checks=$("$PYTHON_CMD" "$SCRIPT_DIR/exposure_checks.py" --list)
+            # Word splitting is intended here: one argument per check ID
+            # shellcheck disable=SC2086
+            run_prowler aws \
+                --checks $exposure_checks \
+                --output-formats json-ocsf html \
+                --output-directory "$REPORTS_DIR" \
+                --output-filename "$output_name"
+            ;;
         "all-banking")
             # Run multiple compliance frameworks relevant to banking
             echo -e "${YELLOW}[*] Running comprehensive banking compliance scan...${NC}"
@@ -167,7 +188,7 @@ run_compliance_scan() {
             ;;
         *)
             echo -e "${RED}[!] Unknown framework: $framework${NC}"
-            echo "Available options: pci-dss, sox, cis, ffiec, quick-test, all-banking"
+            echo "Available options: pci-dss, sox, cis, ffiec, exposure, quick-test, all-banking"
             return 1
             ;;
     esac
@@ -178,12 +199,6 @@ run_compliance_scan() {
 # Function: Generate summary report
 generate_summary() {
     echo -e "${YELLOW}[*] Generating executive summary...${NC}"
-    
-    # Use Python from virtual environment if available
-    PYTHON_CMD="python3"
-    if [ -f "$PROJECT_ROOT/venv/bin/python3" ]; then
-        PYTHON_CMD="$PROJECT_ROOT/venv/bin/python3"
-    fi
     
     # Find the latest JSON report
     LATEST_JSON=$(ls -t "$REPORTS_DIR"/*"${TIMESTAMP}"*.ocsf.json 2>/dev/null | head -n1)
@@ -207,6 +222,7 @@ list_frameworks() {
     echo "  • sox        - SOC2 compliance"
     echo "  • cis        - CIS AWS Foundations Benchmark 2.0"
     echo "  • ffiec      - Federal Financial Institutions Examination Council"
+    echo "  • exposure   - Stale credentials, admin attached to users, plain-text secrets"
     echo "  • all-banking - Run all banking compliance frameworks"
     echo "  • quick-test - Quick test with minimal checks"
     echo ""
