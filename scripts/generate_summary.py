@@ -24,47 +24,99 @@ class ComplianceSummaryGenerator:
         }
         
     def parse_prowler_ocsf_json(self, json_file):
-        """Parse Prowler OCSF JSON output (NDJSON format)"""
-        findings = []
+        """Parse a Prowler OCSF JSON file into a list of finding dicts.
+
+        Prowler (v4 and later) writes ONE pretty-printed JSON array:
+            [
+                { ...finding... },
+                { ...finding... }
+            ]
+        The old version of this function read the file line by line, which
+        broke every multi-line finding into fragments and silently produced
+        a "perfect" score. Now we parse the whole document at once.
+
+        If Prowler is interrupted mid-write the file can end with a trailing
+        comma and no closing bracket, so we repair that one known case.
+        Newline-delimited JSON (one finding per line) is still accepted as a
+        fallback.
+
+        Raises ValueError if the file cannot be read as findings at all.
+        """
         print(f"Parsing {json_file}...")
+        text = Path(json_file).read_text(encoding='utf-8').strip()
+        if not text:
+            raise ValueError(f"{json_file} is empty")
+
         try:
-            with open(json_file, 'r') as f:
-                for line_num, line in enumerate(f, 1):
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            data = None
+            # Repair a truncated Prowler array: "[{...},{...}," -> "[{...},{...}]"
+            if text.startswith('['):
+                try:
+                    data = json.loads(text.rstrip(',') + ']')
+                except json.JSONDecodeError:
+                    data = None
+            # Fallback: newline-delimited JSON, one finding per line
+            if data is None:
+                data = []
+                for line_num, line in enumerate(text.splitlines(), 1):
                     if line.strip():
                         try:
-                            finding = json.loads(line)
-                            findings.append(finding)
+                            data.append(json.loads(line))
                         except json.JSONDecodeError as e:
-                            print(f"Skipping line {line_num}: {e}")
-                            continue
-        except Exception as e:
-            print(f"Error parsing JSON file: {e}")
-            
+                            raise ValueError(
+                                f"{json_file} is not a JSON array or NDJSON "
+                                f"(line {line_num}: {e})"
+                            ) from e
+
+        if isinstance(data, dict):
+            data = [data]
+        if not isinstance(data, list):
+            raise ValueError(f"{json_file} does not contain a list of findings")
+
+        # Keep only real finding objects; anything else is not a finding
+        findings = [item for item in data if isinstance(item, dict)]
         print(f"Successfully parsed {len(findings)} findings")
         return findings
-    
+
+    @staticmethod
+    def get_status(finding):
+        """Return the check result: 'PASS', 'FAIL', 'MANUAL', or None.
+
+        In Prowler's OCSF output the check result lives in `status_code` as a
+        string ("PASS" / "FAIL" / "MANUAL"). The integer fields `status_id`
+        and `status` describe the OCSF finding lifecycle (New, Suppressed...),
+        NOT whether the check passed, so we must not use them for scoring.
+        """
+        status = finding.get('status_code')
+        if isinstance(status, str):
+            return status.strip().upper() or None
+        return None
+
     def calculate_risk_score(self, findings):
-        """Calculate risk score for banking environment"""
-        passed = 0
-        failed = 0
-        
-        for finding in findings:
-            # OCSF format uses 'status_code'
-            # 1 = Success (Pass), 2 = Failure (Fail)
-            status = finding.get('status_code', 0) if isinstance(finding, dict) else 0
-            
-            if status == 1:
-                passed += 1
-            elif status == 2:
-                failed += 1
-        
+        """Return the compliance score: % of scored checks that passed (0-100).
+
+        Higher is better (100 = every scored check passed). MANUAL results
+        are excluded because Prowler cannot evaluate them automatically.
+
+        Fails closed: if there are no PASS or FAIL results we raise instead
+        of returning a score. The old code returned 100 here, so an
+        unreadable or empty scan was reported as "A+ (Exceeds Banking
+        Standards)". A compliance tool must never report a perfect score
+        because it could not read the data.
+        """
+        passed = sum(1 for f in findings if self.get_status(f) == 'PASS')
+        failed = sum(1 for f in findings if self.get_status(f) == 'FAIL')
+
         total = passed + failed
         if total == 0:
-            return 100
-        
-        # Banking risk score (0-100, where 100 is most compliant)
-        risk_score = (passed / total) * 100
-        return round(risk_score, 2)
+            raise ValueError(
+                "No PASS or FAIL results found; refusing to calculate a score. "
+                "Check that the input is a Prowler OCSF JSON file."
+            )
+
+        return round((passed / total) * 100, 2)
     
     def categorize_banking_findings(self, findings):
         """Categorize findings by banking domain"""
@@ -91,8 +143,8 @@ class ComplianceSummaryGenerator:
             if not isinstance(finding, dict):
                 continue
                 
-            # OCSF format: status_code 2 = Failure
-            if finding.get('status_code') != 2:
+            # Only failed checks are categorized
+            if self.get_status(finding) != 'FAIL':
                 continue
             
             # Extract text fields for categorization
@@ -198,7 +250,7 @@ class ComplianceSummaryGenerator:
             if not isinstance(finding, dict):
                 continue
                 
-            if finding.get('status_code') == 2:  # Failed
+            if self.get_status(finding) == 'FAIL':
                 failed_count += 1
                 severity = self.get_severity_from_ocsf(finding)
                 
@@ -216,8 +268,9 @@ class ComplianceSummaryGenerator:
             'overall_risk_score': risk_score,
             'compliance_grade': self.get_compliance_grade(risk_score),
             'total_checks': len(findings),
-            'passed_checks': len([f for f in findings if isinstance(f, dict) and f.get('status_code') == 1]),
+            'passed_checks': sum(1 for f in findings if self.get_status(f) == 'PASS'),
             'failed_checks': failed_count,
+            'manual_checks': sum(1 for f in findings if self.get_status(f) == 'MANUAL'),
             'critical_findings': critical_count,
             'high_findings': high_count,
             'medium_findings': medium_count,
@@ -313,6 +366,7 @@ class ComplianceSummaryGenerator:
             f.write(f"- Total Checks Run: {summary['total_checks']}\n")
             f.write(f"- Passed Checks: {summary['passed_checks']}\n")
             f.write(f"- Failed Checks: {summary['failed_checks']}\n")
+            f.write(f"- Manual Review Needed (not scored): {summary['manual_checks']}\n")
             f.write(f"- Critical Issues: {summary['critical_findings']}\n")
             f.write(f"- High Priority Issues: {summary['high_findings']}\n")
             f.write(f"- Medium Priority Issues: {summary['medium_findings']}\n")
@@ -354,26 +408,35 @@ def main():
     
     # Find the latest OCSF JSON report
     reports_dir = Path(args.reports_dir)
-    json_files = list(reports_dir.glob(f"*{args.timestamp}*.ocsf.json"))
+    json_files = sorted(reports_dir.glob(f"*{args.timestamp}*.ocsf.json"))
     
     if not json_files:
-        print(f"No OCSF JSON reports found for timestamp: {args.timestamp}")
-        print(f"Looking in: {reports_dir}")
-        return
-    
+        print(f"No OCSF JSON reports found for timestamp: {args.timestamp}", file=sys.stderr)
+        print(f"Looking in: {reports_dir}", file=sys.stderr)
+        return 1
+
     # Process the report
     generator = ComplianceSummaryGenerator(args.reports_dir, args.timestamp)
-    
-    for json_file in json_files:
-        print(f"Processing: {json_file}")
+
+    # NOTE: only the first matching file is summarized. The all-banking scan
+    # writes three files; summarizing all of them is a separate fix.
+    json_file = json_files[0]
+    print(f"Processing: {json_file}")
+    try:
         findings = generator.parse_prowler_ocsf_json(json_file)
-        if findings:
-            print(f"Found {len(findings)} checks")
-            summary = generator.generate_executive_summary(findings)
-            generator.save_summary(summary)
-            break
-        else:
-            print(f"No findings in {json_file}")
+        summary = generator.generate_executive_summary(findings)
+    except (OSError, ValueError) as e:
+        # Fail loudly with a non-zero exit code so the calling script and CI
+        # know no trustworthy summary was produced.
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+
+    if summary is None:
+        print(f"ERROR: no findings in {json_file}", file=sys.stderr)
+        return 1
+
+    generator.save_summary(summary)
+    return 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

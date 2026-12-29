@@ -74,6 +74,24 @@ check_prerequisites() {
     echo -e "${GREEN}[✓] All prerequisites met${NC}"
 }
 
+# Function: Run Prowler without letting "checks failed" stop the script
+# Prowler exit codes: 0 = all checks passed, 3 = scan finished but some checks
+# FAILED, anything else = Prowler itself errored. Because this script uses
+# `set -e`, exit code 3 used to abort the run before the executive summary
+# was generated. We treat 3 as a normal result and only stop on real errors.
+run_prowler() {
+    local rc=0
+    "$PROWLER_CMD" "$@" || rc=$?
+    if [ "$rc" -eq 3 ]; then
+        echo -e "${YELLOW}[!] Scan finished with failed checks (Prowler exit code 3)${NC}"
+        return 0
+    fi
+    if [ "$rc" -ne 0 ]; then
+        echo -e "${RED}[!] Prowler failed with exit code ${rc}${NC}"
+    fi
+    return "$rc"
+}
+
 # Function: Run compliance scan
 run_compliance_scan() {
     local framework=$1
@@ -83,28 +101,28 @@ run_compliance_scan() {
     
     case $framework in
         "pci-dss")
-            $PROWLER_CMD aws \
+            run_prowler aws \
                 --compliance pci_3.2.1_aws \
                 --output-formats json-ocsf html \
                 --output-directory "$REPORTS_DIR" \
                 --output-filename "$output_name" 
             ;;
         "sox")
-            $PROWLER_CMD aws \
+            run_prowler aws \
                 --compliance soc2_aws \
                 --output-formats json-ocsf html \
                 --output-directory "$REPORTS_DIR" \
                 --output-filename "$output_name" 
             ;;
         "cis")
-            $PROWLER_CMD aws \
+            run_prowler aws \
                 --compliance cis_2.0_aws \
                 --output-formats json-ocsf html \
                 --output-directory "$REPORTS_DIR" \
                 --output-filename "$output_name" 
             ;;
         "ffiec")
-            $PROWLER_CMD aws \
+            run_prowler aws \
                 --compliance ffiec_aws \
                 --output-formats json-ocsf html \
                 --output-directory "$REPORTS_DIR" \
@@ -113,7 +131,7 @@ run_compliance_scan() {
         "quick-test")
             # Quick test with just a few checks
             echo -e "${YELLOW}[*] Running quick test scan (limited checks)...${NC}"
-            $PROWLER_CMD aws \
+            run_prowler aws \
                 --check iam_root_mfa_enabled iam_password_policy_uppercase s3_bucket_public_access_block \
                 --output-formats json-ocsf html \
                 --output-directory "$REPORTS_DIR" \
@@ -125,7 +143,7 @@ run_compliance_scan() {
             
             # PCI-DSS
             echo -e "${YELLOW}Running PCI-DSS checks...${NC}"
-            $PROWLER_CMD aws \
+            run_prowler aws \
                 --compliance pci_3.2.1_aws \
                 --output-formats json-ocsf \
                 --output-directory "$REPORTS_DIR" \
@@ -133,7 +151,7 @@ run_compliance_scan() {
             
             # SOC2
             echo -e "${YELLOW}Running SOC2 checks...${NC}"
-            $PROWLER_CMD aws \
+            run_prowler aws \
                 --compliance soc2_aws \
                 --output-formats json-ocsf \
                 --output-directory "$REPORTS_DIR" \
@@ -141,7 +159,7 @@ run_compliance_scan() {
             
             # FFIEC
             echo -e "${YELLOW}Running FFIEC checks...${NC}"
-            $PROWLER_CMD aws \
+            run_prowler aws \
                 --compliance ffiec_aws \
                 --output-formats json-ocsf html \
                 --output-directory "$REPORTS_DIR" \
