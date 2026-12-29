@@ -36,8 +36,6 @@ scan_output.txt
 
 # Keep only reviewed, sanitized reports
 !reports/executive_summary*.md
-!reports/compliance_dashboard.html
-!reports/before_after_comparison.html
 
 # ---------------------------------------------------------------
 # Python

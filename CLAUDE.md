@@ -101,8 +101,9 @@ without AWS: use sample OCSF data with fake identifiers.
 GRC interviewers will check these, so keep them correct:
 - SOX (Sarbanes-Oxley, IT general controls) and SOC 2 (AICPA Trust Services
   Criteria) are different. The `sox` option currently runs Prowler's
-  `soc2_aws`; label it honestly.
-- PCI DSS 3.2.1 was retired in March 2024. Current is 4.0.1 (`pci_4.0_aws`).
+  `soc2_aws` and is labeled as SOC 2 (SOX ITGC proxy).
+- PCI DSS 3.2.1 was retired in March 2024. The scanner uses Prowler's
+  `pci_4.0_aws` (PCI DSS 4.0).
 - Do not make claims the code cannot back up (time savings, "real-time",
   fines prevented).
 
@@ -118,17 +119,10 @@ GRC interviewers will check these, so keep them correct:
 ## Known issues (as of 2026-12-29)
 
 - `all-banking` writes three OCSF files but only the first is summarized.
-- Category keyword matching misfiles some findings; severity weights are
-  defined but unused.
-- `generate_html_dashboard.py` and `generate_before_after.py` use hardcoded
-  numbers, not scan data; `generate_html_report.py` supersedes the dashboard.
-- `configs/banking_checks.txt` is unused and lists check names that no longer
-  exist in Prowler.
+- Category keyword matching misfiles some findings (exposure checks are
+  matched by exact check ID instead).
 - History was rewritten on 2026-12-29 to remove the closed account ID,
   IAM user ID and local paths. GitHub may still serve old commits by SHA.
-- `setup.sh` and the README still tell users to run `aws configure`.
-- `reports/executive_summary_20251002_130435.md` was produced by the old
-  parser bug (100% / A+ on unreadable data).
 - Some checks have no NIST CSF mapping in Prowler's data (for example
   `cloudtrail_multi_region_enabled`); the report shows "Not mapped" rather
   than inventing one. Prowler's `GV.PO-5` has no CSF 2.0 equivalent.

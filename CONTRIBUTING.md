@@ -14,7 +14,6 @@ Thanks for your interest in contributing to this AWS compliance scanner.
 **For developers:**
 - Add new compliance frameworks
 - Improve error handling
-- Write tests
 - Enhance automation
 
 ## Getting Started
@@ -24,11 +23,15 @@ Thanks for your interest in contributing to this AWS compliance scanner.
 git clone https://github.com/Taylorwaldo/cloud-banking-compliance-scanner.git
 cd cloud-banking-compliance-scanner
 
-# Setup (requires AWS Free Tier account)
+# Setup and run the tests (no AWS account needed)
 ./setup.sh
-aws configure
+pip install -r requirements-dev.txt
+python3 -m pytest
 
-# Test
+# Build the demo report from sample data
+python3 scripts/generate_html_report.py --input samples/sample_scan.ocsf.json --output site/index.html --sample
+
+# Scanning a real account: use temporary read-only credentials (see SECURITY.md)
 ./run_scanner.sh quick-test
 ```
 
@@ -48,7 +51,8 @@ aws configure
 
 ## Project Status
 
-Core functionality is complete. No strict timeline, work at your own pace.
+Core functionality is complete and covered by unit tests. Changes to parsing,
+scoring or framework mapping should include tests in `tests/`.
 
 ## Questions?
 

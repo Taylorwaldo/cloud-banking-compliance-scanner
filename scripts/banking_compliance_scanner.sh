@@ -72,8 +72,9 @@ check_prerequisites() {
     
     # Check AWS credentials
     if ! aws sts get-caller-identity &> /dev/null; then
-        echo -e "${RED}[!] AWS credentials not configured.${NC}"
-        echo "Run: aws configure"
+        echo -e "${RED}[!] No working AWS credentials found.${NC}"
+        echo "Use temporary credentials with read-only access, e.g.: aws sso login --profile <profile>"
+        echo "See SECURITY.md (avoid long-lived keys from 'aws configure')."
         exit 1
     fi
     
@@ -108,7 +109,7 @@ run_compliance_scan() {
     case $framework in
         "pci-dss")
             run_prowler aws \
-                --compliance pci_3.2.1_aws \
+                --compliance pci_4.0_aws \
                 --output-formats json-ocsf html \
                 --output-directory "$REPORTS_DIR" \
                 --output-filename "$output_name" 
@@ -138,7 +139,7 @@ run_compliance_scan() {
             # Quick test with just a few checks
             echo -e "${YELLOW}[*] Running quick test scan (limited checks)...${NC}"
             run_prowler aws \
-                --check iam_root_mfa_enabled iam_password_policy_uppercase s3_bucket_public_access_block \
+                --check iam_root_mfa_enabled iam_password_policy_uppercase s3_bucket_level_public_access_block \
                 --output-formats json-ocsf html \
                 --output-directory "$REPORTS_DIR" \
                 --output-filename "quick_test_${TIMESTAMP}" 
@@ -165,7 +166,7 @@ run_compliance_scan() {
             # PCI-DSS
             echo -e "${YELLOW}Running PCI-DSS checks...${NC}"
             run_prowler aws \
-                --compliance pci_3.2.1_aws \
+                --compliance pci_4.0_aws \
                 --output-formats json-ocsf \
                 --output-directory "$REPORTS_DIR" \
                 --output-filename "banking_pci_${TIMESTAMP}" 
@@ -218,8 +219,8 @@ generate_summary() {
 # Function: List available compliance frameworks
 list_frameworks() {
     echo -e "${GREEN}Available Banking-Relevant Compliance Frameworks:${NC}"
-    echo "  • pci-dss    - PCI Data Security Standard v3.2.1"
-    echo "  • sox        - SOC2 compliance"
+    echo "  • pci-dss    - PCI Data Security Standard v4.0"
+    echo "  • sox        - SOC 2 criteria (closest proxy for SOX IT general controls)"
     echo "  • cis        - CIS AWS Foundations Benchmark 2.0"
     echo "  • ffiec      - Federal Financial Institutions Examination Council"
     echo "  • exposure   - Stale credentials, admin attached to users, plain-text secrets"
